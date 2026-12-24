@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniPrep Pakistan | University Entry Test Preparation</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--teal:#0f766e;--bg:#f5f7fb;--ink:#182230;--muted:#64748b;--line:#e5eaf2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#14213d,#1d4ed8);color:white;padding:22px max(5vw,20px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1150px;margin:auto}.brand{font-size:22px;font-weight:800;letter-spacing:.2px}.brand span{color:#7dd3fc}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#eaf2ff;text-decoration:none;font-size:14px;font-weight:600}
+.hero{max-width:1150px;margin:38px auto 22px;padding:0 max(5vw,20px) 24px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 12px;max-width:720px}.hero p{color:#dbeafe;max-width:650px;line-height:1.6;margin:0 0 22px}
+.btn{border:0;border-radius:10px;padding:12px 18px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn.light{background:white;color:var(--navy)}.btn.ghost{background:#eaf1ff;color:#1d4ed8}.btn:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1150px;margin:28px auto;padding:0 20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:24px}.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #15213d08}.card h3{margin:8px 0}.card p{color:var(--muted);font-size:14px;line-height:1.5}.emoji{font-size:27px}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#eaf1ff;color:#1d4ed8;font-size:12px;font-weight:700}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.controls select,.controls input{padding:12px;border:1px solid var(--line);border-radius:10px;background:white;min-width:210px;font:inherit}
+.quizbox{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}.quiztop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.timer{font-weight:800;color:#b45309;background:#fff7ed;padding:8px 12px;border-radius:9px}.progress{height:7px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:18px 0}.progress div{height:100%;background:var(--teal);width:0}
+.question{font-size:19px;font-weight:750;margin:20px 0}.option{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font:inherit}.option:hover{border-color:#60a5fa;background:#f8fbff}.option.selected{border-color:var(--blue);background:#eff6ff}.option.correct{border-color:#16a34a;background:#f0fdf4}.option.wrong{border-color:#dc2626;background:#fef2f2}.quiz-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result{display:none;margin-top:18px;padding:22px;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:14px}.result strong{font-size:28px;color:#047857}
+.paper{display:flex;justify-content:space-between;align-items:center;gap:14px}.paper .btn{white-space:nowrap}
+footer{margin-top:55px;background:#101b32;color:#cbd5e1;padding:28px 20px;text-align:center;font-size:13px;line-height:1.6}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}}@media(max-width:540px){.grid{grid-template-columns:1fr}.paper{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{margin-top:26px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">Uni<span>Prep</span> Pakistan</div><nav><a href="#universities">Universities</a><a href="#quiz">Practice Quiz</a><a href="#papers">Past Papers</a></nav></div>
+ <div class="hero"><h1>Prepare smarter for your university entry test.</h1><p>Practice MCQs, test your knowledge, and build confidence for admissions in Pakistani universities. Start with demo quizzes and add verified past papers as you collect them.</p><a class="btn light" href="#quiz">Start practicing</a></div>
+</header>
+<main>
+ <section id="universities">
+  <div class="section-head"><div><h2>Explore universities</h2><div class="muted">Choose a university to focus your preparation.</div></div></div>
+  <div class="grid">
+   <article class="card"><div class="emoji">🎓</div><span class="pill">Engineering & technology</span><h3>MUET</h3><p>Mehran University of Engineering and Technology, Jamshoro.</p><button class="btn ghost" onclick="chooseUni('MUET')">Practice MUET</button></article>
+   <article class="card"><div class="emoji">🏛️</div><span class="pill">Engineering</span><h3>NED University</h3><p>NED University of Engineering and Technology, Karachi.</p><button class="btn ghost" onclick="chooseUni('NED')">Practice NED</button></article>
+   <article class="card"><div class="emoji">📚</div><span class="pill">Multi-discipline</span><h3>University of Karachi</h3><p>General admission preparation and subject practice.</p><button class="btn ghost" onclick="chooseUni('KU')">Practice KU</button></article>
+  </div>
+ </section>
+ <section id="quiz">
+  <div class="section-head"><div><h2>Online practice quiz</h2><div class="muted">Select a university and subject, then begin your MCQ test.</div></div></div>
+  <div class="controls">
+   <select id="university"><option value="General">General Pakistan Entry Test</option><option value="MUET">MUET</option><option value="NED">NED University</option><option value="KU">University of Karachi</option></select>
+   <select id="subject"><option value="Mathematics">Mathematics</option><option value="English">English</option><option value="Physics">Physics</option><option value="Computer">Computer Science</option><option value="General Knowledge">General Knowledge</option></select>
+   <button class="btn" onclick="startQuiz()">Start quiz</button>
+  </div>
+  <div class="muted">Demo content: these sample questions are for website testing, not official university papers.</div>
+  <div class="quizbox" id="quizbox">
+   <div class="quiztop"><b id="quizlabel">Practice test</b><span class="timer" id="timer">05:00</span></div>
+   <div class="progress"><div id="bar"></div></div>
+   <div class="muted" id="count"></div><div class="question" id="question"></div><div id="options"></div>
+   <div class="quiz-actions"><button class="btn ghost" onclick="prevQuestion()">Previous</button><button class="btn" id="nextBtn" onclick="nextQuestion()">Next</button></div>
+  </div>
+  <div class="result" id="result"></div>
+ </section>
+ <section id="papers">
+  <div class="section-head"><div><h2>Past papers & study material</h2><div class="muted">A place to organize papers by university and year.</div></div></div>
+  <div class="grid">
+   <article class="card paper"><div><span class="pill">Coming soon</span><h3>MUET entry test papers</h3><p>Upload verified PDFs for different admission years here.</p></div><button class="btn ghost" onclick="alert('Add your verified MUET PDF files to the papers section when available.')">View papers</button></article>
+   <article class="card paper"><div><span class="pill">Coming soon</span><h3>NED entry test papers</h3><p>Organize official or authorized papers by year.</p></div><button class="btn ghost" onclick="alert('Add your verified NED PDF files to the papers section when available.')">View papers</button></article>
+   <article class="card paper"><div><span class="pill">Coming soon</span><h3>Other universities</h3><p>Expand the library with more Pakistani universities.</p></div><button class="btn ghost" onclick="alert('Add university name, year, and verified PDF link in your content data.')">View papers</button></article>
+  </div>
+ </section>
+</main>
+<footer>© 2026 UniPrep Pakistan · Independent student preparation project.<br>University names are used for identification only. This is not an official university website. Verify admission details and paper permissions with the relevant university.</footer>
+<script>
+const bank={
+ Mathematics:[
+  {q:"What is the value of 12 × 8?",o:["86","96","108"," rat"],a:1,e:"12 multiplied by 8 equals 96."},
+  {q:"Solve: 2x + 6 = 16.",o:["x = 4","x = 5","x = 6","x = 8"],a:1,e:"Subtract 6, then divide by 2: x = 5."},
+  {q:"What is the area of a rectangle with length 8 cm and width 3 cm?",o:["11 cm²","22 cm²","24 cm²","48 cm²"],a:2,e:"Area = length × width = 8 × 3 = 24 cm²."}
+ ],
+ English:[
+  {q:"Choose the correct synonym of 'rapid'.",o:["Slow","Quick","Weak","Late"],a:1,e:"Rapid means quick or fast."},
+  {q:"Choose the grammatically correct sentence.",o:["She go to school.","She going school.","She goes to school.","She gone to school."],a:2,e:"With 'she', the simple present verb is 'goes'."},
+  {q:"What is the opposite of 'ancient'?",o:["Old","Historic","Modern","Past"],a:2,e:"Modern is the opposite of ancient."}
+ ],
+ Physics:[
+  {q:"What is the SI unit of force?",o:["Joule","Newton","Watt","Pascal"],a:1,e:"Force is measured in newtons (N)."},
+  {q:"Which quantity is measured in hertz?",o:["Energy","Frequency","Power","Pressure"],a:1,e:"Hertz (Hz) is the SI unit of frequency."},
+  {q:"Approximate speed of light in vacuum is:",o:["3 × 10⁸ m/s","3 × 10⁶ m/s","300 m/s","1500 m/s"],a:0,e:"The approximate value is 3 × 10⁸ metres per second."}
+ ],
+ Computer:[
+  {q:"Which of these is an input device?",o:["Monitor","Printer","Keyboard","Speaker"],a:2,e:"A keyboard is used to enter data into a computer."},
+  {q:"What does CPU stand for?",o:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],a:0,e:"CPU stands for Central Processing Unit."},
+  {q:"Which language is commonly used to structure web pages?",o:["HTML","SQL","C","Bash"],a:0,e:"HTML structures the content of web pages."}
+ ],
+ "General Knowledge":[
+  {q:"What is the capital city of Pakistan?",o:["Lahore","Islamabad","Karachi","Quetta"],a:1,e:"Islamabad is the capital of Pakistan."},
+  {q:"Pakistan became independent in:",o:["1940","1947","1956","1965"],a:1,e:"Pakistan gained independence in 1947."},
+  {q:"Which is the largest province of Pakistan by area?",o:["Punjab","Sindh","Balochistan","Khyber Pakhtunkhwa"],a:2,e:"Balochistan is the largest province by area."}
+ ]};
+let questions=[],index=0,answers=[],seconds=300,clock=null,finished=false;
+function chooseUni(u){document.getElementById('university').value=u;document.getElementById('quiz').scrollIntoView({behavior:'smooth'});}
+function startQuiz(){const s=document.getElementById('subject').value,u=document.getElementById('university').value;questions=bank[s].map(x=>({...x}));index=0;answers=Array(questions.length).fill(null);seconds=300;finished=false;document.getElementById('result').style.display='none';document.getElementById('quizbox').style.display='block';document.getElementById('quizlabel').textContent=u+' · '+s+' practice';clearInterval(clock);render();clock=setInterval(()=>{seconds--;document.getElementById('timer').textContent=formatTime(seconds);if(seconds<=0)submitQuiz();},1000);document.getElementById('quizbox').scrollIntoView({behavior:'smooth',block:'start'});}
+function formatTime(n){return String(Math.floor(Math.max(0,n)/60)).padStart(2,'0')+':'+String(Math.max(0,n)%60).padStart(2,'0');}
+function render(){let q=questions[index];document.getElementById('count').textContent='Question '+(index+1)+' of '+questions.length;document.getElementById('bar').style.width=((index+1)/questions.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('options').innerHTML='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.className='option'+(answers[index]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>{answers[index]=i;render();};document.getElementById('options').appendChild(b);});document.getElementById('nextBtn').textContent=index===questions.length-1?'Submit quiz':'Next';document.getElementById('timer').textContent=formatTime(seconds);}
+function prevQuestion(){if(index>0){index--;render();}}
+function nextQuestion(){if(index<questions.length-1){index++;render();}else submitQuiz();}
+function submitQuiz(){if(finished)return;finished=true;clearInterval(clock);let score=0;questions.forEach((q,i)=>{if(answers[i]===q.a)score++;});let pct=Math.round(score/questions.length*100);let out=document.getElementById('result');out.style.display='block';out.innerHTML='<strong>'+score+' / '+questions.length+'</strong><h3>Your score: '+pct+'%</h3><p>'+ (pct>=70?'Good work! Keep practicing.':'Keep learning and try another practice quiz.')+'</p><hr style="border:0;border-top:1px solid #bbf7d0;margin:16px 0"><b>Answer review</b>'+questions.map((q,i)=>'<p><b>'+(i+1)+'. '+q.q+'</b><br>Your answer: '+(answers[i]===null?'Not answered':q.o[answers[i]])+' · Correct answer: '+q.o[q.a]+'<br><span class="muted">'+q.e+'</span></p>').join('')+'<button class="btn" onclick="startQuiz()">Try again</button>';out.scrollIntoView({behavior:'smooth',block:'start'});}
+</script>
+</body>
+</html>
