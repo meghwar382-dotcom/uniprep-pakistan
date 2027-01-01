@@ -1,1 +1,335 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Practice Tests and MCQs | UniPrep Pakistan</title>
+
+  <meta name="description" content="Practice MDCAT and ECAT MCQs online with UniPrep Pakistan. Solve questions, check answers and see your test score instantly.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #243047;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #075e45;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    header h1 {
+      font-size: 29px;
+    }
+
+    nav {
+      background: #064b38;
+      text-align: center;
+      padding: 13px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 8px 12px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+
+    .intro, .quiz-box {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 12px #00000012;
+    }
+
+    h2 {
+      color: #075e45;
+      margin-bottom: 12px;
+    }
+
+    .subject-select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #bbb;
+      border-radius: 7px;
+      font-size: 16px;
+      margin: 12px 0;
+    }
+
+    .question {
+      border-top: 1px solid #ddd;
+      padding: 18px 0;
+    }
+
+    .question h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .option {
+      display: block;
+      background: #eef7f2;
+      padding: 11px;
+      margin: 8px 0;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .option input {
+      margin-right: 8px;
+    }
+
+    button {
+      background: #087b55;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 7px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    button:hover {
+      background: #064b38;
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eaf7f1;
+      border-radius: 8px;
+      font-weight: bold;
+      display: none;
+    }
+
+    footer {
+      background: #064b38;
+      color: white;
+      text-align: center;
+      padding: 22px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>UniPrep Pakistan</h1>
+  <p>Online Practice Tests and MCQs</p>
+</header>
+
+<nav>
+  <a href="./">Home</a>
+  <a href="mdcat.html">MDCAT</a>
+  <a href="ecat.html">ECAT</a>
+  <a href="practice-tests.html">Practice Tests</a>
+</nav>
+
+<main class="container">
+
+  <section class="intro">
+    <h2>Practice Tests</h2>
+
+    <p>
+      Welcome to UniPrep Pakistan Practice Tests!
+      Select a test below, solve the MCQs and check
+      your score instantly.
+    </p>
+
+    <select class="subject-select" id="testSelect"
+      onchange="loadTest()">
+      <option value="mdcat">MDCAT Practice Test</option>
+      <option value="ecat">ECAT Practice Test</option>
+    </select>
+  </section>
+
+  <section class="quiz-box">
+
+    <h2 id="testTitle">MDCAT Practice Test</h2>
+
+    <p>Choose the correct answer for every question.</p>
+
+    <div id="questions"></div>
+
+    <button onclick="checkAnswers()">Submit Test</button>
+
+    <button onclick="loadTest()">Restart Test</button>
+
+    <div id="result"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2027 UniPrep Pakistan. All Rights Reserved.</p>
+  <p>Learn • Practice • Succeed</p>
+</footer>
+
+<script>
+
+const tests = {
+
+  mdcat: [
+    {
+      q: "Which organelle is known as the powerhouse of the cell?",
+      options: ["Nucleus", "Mitochondria", "Ribosome", "Golgi body"],
+      answer: 1
+    },
+    {
+      q: "What is the basic unit of life?",
+      options: ["Tissue", "Organ", "Cell", "Atom"],
+      answer: 2
+    },
+    {
+      q: "Which gas is used by plants during photosynthesis?",
+      options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
+      answer: 2
+    },
+    {
+      q: "What is the chemical formula of water?",
+      options: ["CO2", "H2O", "O2", "NaCl"],
+      answer: 1
+    },
+    {
+      q: "What is the SI unit of force?",
+      options: ["Joule", "Watt", "Newton", "Pascal"],
+      answer: 2
+    }
+  ],
+
+  ecat: [
+    {
+      q: "What is the derivative of x²?",
+      options: ["x", "2x", "x²", "2"],
+      answer: 1
+    },
+    {
+      q: "What is the SI unit of electric current?",
+      options: ["Volt", "Ohm", "Ampere", "Watt"],
+      answer: 2
+    },
+    {
+      q: "What is the value of sin 90°?",
+      options: ["0", "1", "0.5", "-1"],
+      answer: 1
+    },
+    {
+      q: "Which particle has a negative charge?",
+      options: ["Proton", "Neutron", "Electron", "Photon"],
+      answer: 2
+    },
+    {
+      q: "What is the chemical symbol of sodium?",
+      options: ["S", "So", "Na", "N"],
+      answer: 2
+    }
+  ]
+
+};
+
+function loadTest() {
+
+  const selected = document.getElementById("testSelect").value;
+
+  const questions = tests[selected];
+
+  document.getElementById("testTitle").textContent =
+    selected.toUpperCase() + " Practice Test";
+
+  document.getElementById("result").style.display = "none";
+
+  let html = "";
+
+  questions.forEach((question, index) => {
+
+    html += `
+      <div class="question">
+        <h3>${index + 1}. ${question.q}</h3>
+    `;
+
+    question.options.forEach((option, optionIndex) => {
+
+      html += `
+        <label class="option">
+          <input type="radio"
+            name="question${index}"
+            value="${optionIndex}">
+          ${option}
+        </label>
+      `;
+
+    });
+
+    html += "</div>";
+
+  });
+
+  document.getElementById("questions").innerHTML = html;
+
+}
+
+function checkAnswers() {
+
+  const selected = document.getElementById("testSelect").value;
+
+  const questions = tests[selected];
+
+  let score = 0;
+
+  questions.forEach((question, index) => {
+
+    const selectedAnswer =
+      document.querySelector(
+        'input[name="question' + index + '"]:checked'
+      );
+
+    if (selectedAnswer &&
+        Number(selectedAnswer.value) === question.answer) {
+      score++;
+    }
+
+  });
+
+  const result = document.getElementById("result");
+
+  result.style.display = "block";
+
+  result.innerHTML =
+    "Your Score: " + score + " / " + questions.length +
+    "<br>Percentage: " +
+    Math.round((score / questions.length) * 100) +
+    "%<br><br>Keep practising and improve your score!";
+
+  result.scrollIntoView({ behavior: "smooth" });
+
+}
+
+loadTest();
+
+</script>
+
+</body>
+</html>
+
