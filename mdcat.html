@@ -46,7 +46,7 @@ footer{text-align:center;padding:20px;color:#66776d}
 <div class="container">
 <div class="card">
 <h2>MDCAT 2025 Curriculum</h2>
-<p>PMDC curriculum ke mutabiq apni preparation track karein.</p>
+<p>Track your preparation according to the PMDC curriculum.</p>
 <div class="stats">
 <div class="stat"><strong>180</strong>MCQs</div>
 <div class="stat"><strong>3 Hours</strong>Duration</div>
@@ -66,7 +66,7 @@ footer{text-align:center;padding:20px;color:#66776d}
 <h2>Your Syllabus Progress</h2>
 <progress id="progress" value="0" max="100"></progress>
 <p id="progressText">0% completed</p>
-<p class="small">Topic complete hone par checkbox tick karein. Progress isi device par save rahegi.</p>
+<p class="small">Tick the checkbox when you complete a topic. Your progress will be saved on this device.</p>
 <button onclick="resetProgress()">Reset Progress</button>
 </div>
 
@@ -74,8 +74,8 @@ footer{text-align:center;padding:20px;color:#66776d}
 
 <div class="card">
 <h2>Official Source</h2>
-<p>Yeh syllabus PMDC MDCAT 2025 curriculum par mabni hai.</p>
-<a href="https://www.pmdc.pk/Documents/Syllabus/Uniform%20Curriculum%20MDCAT-2025%20%20Final%20%2826-05-2025%29.pdf" target="_blank">Official PMDC PDF dekhein</a>
+<p>This syllabus is based on the PMDC MDCAT 2025 curriculum.</p>
+<a href="https://www.pmdc.pk/Documents/Syllabus/Uniform%20Curriculum%20MDCAT-2025%20%20Final%20%2826-05-2025%29.pdf" target="_blank">View the Official PMDC PDF</a>
 </div>
 </div>
 
@@ -207,7 +207,7 @@ function updateProgress(){
  done+" of "+checks.length+" units completed — "+percent+"%";
 }
 function resetProgress(){
- if(confirm("Kya aap apni tamam progress reset karna chahte hain?")){
+ if(confirm("Are you sure you want to reset all your progress?")){
   document.querySelectorAll('input[type="checkbox"]').forEach(c=>{
    c.checked=false;
    localStorage.removeItem("mdcat-"+c.dataset.key);
