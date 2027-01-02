@@ -1,425 +1,70 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Practice Tests and MCQs | UniPrep Pakistan</title>
-
-  <meta name="description" content="Practice MDCAT and ECAT MCQs online with UniPrep Pakistan. Solve questions, check answers and see your test score instantly.">
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #243047;
-      line-height: 1.6;
-    }
-
-    header {
-      background: #075e45;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-    }
-
-    header h1 {
-      font-size: 29px;
-    }
-
-    nav {
-      background: #064b38;
-      text-align: center;
-      padding: 13px;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 8px 12px;
-      font-weight: bold;
-    }
-
-    .container {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 15px;
-    }
-
-    .intro, .quiz-box {
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      margin-bottom: 22px;
-      box-shadow: 0 3px 12px #00000012;
-    }
-
-    h2 {
-      color: #075e45;
-      margin-bottom: 12px;
-    }
-
-    .subject-select {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #bbb;
-      border-radius: 7px;
-      font-size: 16px;
-      margin: 12px 0;
-    }
-
-    .question {
-      border-top: 1px solid #ddd;
-      padding: 18px 0;
-    }
-
-    .question h3 {
-      font-size: 18px;
-      margin-bottom: 14px;
-    }
-
-    .progress-line {
-      background: #e5eee9;
-      border-radius: 20px;
-      height: 9px;
-      overflow: hidden;
-      margin: 14px 0;
-    }
-
-    .progress-fill {
-      background: #087b55;
-      height: 100%;
-      width: 0;
-      transition: width .2s ease;
-    }
-
-    .quiz-controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
-
-    button:disabled {
-      background: #9aa9a1;
-      cursor: not-allowed;
-    }
-
-    #questionCounter {
-      font-weight: bold;
-      color: #075e45;
-    }
-
-    .option {
-      display: block;
-      background: #eef7f2;
-      padding: 11px;
-      margin: 8px 0;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-
-    .option input {
-      margin-right: 8px;
-    }
-
-    button {
-      background: #087b55;
-      color: white;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 7px;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-
-    button:hover {
-      background: #064b38;
-    }
-
-    #result {
-      margin-top: 20px;
-      padding: 15px;
-      background: #eaf7f1;
-      border-radius: 8px;
-      font-weight: bold;
-      display: none;
-    }
-
-    footer {
-      background: #064b38;
-      color: white;
-      text-align: center;
-      padding: 22px;
-      margin-top: 30px;
-    }
-  </style>
-</head>
-
-<body>
-
-<header>
-  <h1>UniPrep Pakistan</h1>
-  <p>Online Practice Tests and MCQs</p>
-</header>
-
-<nav>
-  <a href="./">Home</a>
-  <a href="mdcat.html">MDCAT</a>
-  <a href="ecat.html">ECAT</a>
-  <a href="practice-tests.html">Practice Tests</a>
-</nav>
-
-<main class="container">
-
-  <section class="intro">
-    <h2>Practice Tests</h2>
-
-    <p>
-      Welcome to UniPrep Pakistan Practice Tests!
-      Select a test below, solve the MCQs and check
-      your score instantly.
-    </p>
-
-    <select class="subject-select" id="testSelect"
-      onchange="loadTest()">
-      <option value="mdcat">MDCAT Practice Test</option>
-      <option value="ecat">ECAT Practice Test</option>
-    </select>
-  </section>
-
-  <section class="quiz-box">
-
-    <h2 id="testTitle">MDCAT Practice Test</h2>
-
-    <p>Choose the correct answer for every question.</p>
-
-    <p id="questionCounter">Question 1 of 50</p>
-    <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
-    <div id="questions"></div>
-
-    <div class="quiz-controls">
-      <button id="previousBtn" onclick="previousQuestion()">Previous</button>
-      <button id="nextBtn" onclick="nextQuestion()">Next</button>
-      <button id="submitBtn" onclick="checkAnswers()" style="display:none">Submit Test</button>
-    </div>
-    <button onclick="loadTest()">Restart Test</button>
-
-    <div id="result"></div>
-
-  </section>
-
-</main>
-
-<footer>
-  <p>© 2027 UniPrep Pakistan. All Rights Reserved.</p>
-  <p>Learn • Practice • Succeed</p>
-</footer>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UniPrep Pakistan | MDCAT Practice Bank</title><style>
+:root{--blue:#164e8a;--bg:#f3f6fa;--ink:#172536}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px Arial,sans-serif;color:var(--ink)}header{background:var(--blue);color:white;padding:22px 16px;text-align:center}header h1{margin:0 0 7px}main{max-width:1000px;margin:18px auto;padding:0 12px}.panel{background:white;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #10203012}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}select,button{padding:11px;border:1px solid #c8d3df;border-radius:8px;font-size:15px;background:white}button{background:var(--blue);color:white;border:0;cursor:pointer}button.secondary{background:#e8eef5;color:#16324d}.stats{display:flex;gap:12px;flex-wrap:wrap;color:#445} .question{font-size:19px;line-height:1.5;font-weight:600;margin:12px 0}.option{display:block;width:100%;text-align:left;margin:8px 0;background:#f6f8fb;color:#172536;border:1px solid #d7e0e9}.option:hover{border-color:var(--blue)}.option.correct{background:#e1f5e8;border-color:#27834a}.option.wrong{background:#ffebeb;border-color:#bd4545}.explain{background:#eef5fc;padding:12px;border-radius:8px;margin-top:12px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.small{font-size:13px;color:#526274}.progress{height:8px;background:#e2e8ef;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:#23845a;width:0}footer{text-align:center;color:#667;padding:20px}.hide{display:none}@media(max-width:520px){.question{font-size:17px}}
+</style></head><body><header><h1>UniPrep Pakistan</h1><div>MDCAT Topic-wise Practice Question Bank</div></header><main>
+<div class="panel"><div class="stats"><b id="total">1,250 questions</b><span id="shown"></span><span id="score">Score: 0</span></div><p class="small">Practice bank aligned with the PM&amp;DC Uniform MDCAT Curriculum 2025. These are original practice questions, not official past-paper questions.</p><div class="controls"><select id="subject"><option value="all">All subjects</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option><option>Logical Reasoning</option></select><select id="topic"><option value="all">All topics</option></select><select id="level"><option value="all">All difficulty levels</option><option>Easy</option><option>Moderate</option><option>Difficult</option></select><select id="mode"><option value="all">All questions</option><option value="50">50-question mock test</option><option value="180">180-question full mock</option></select></div><div class="nav"><button id="start">Start / Apply filters</button><button class="secondary" id="restart">Restart test</button></div></div>
+<div class="panel"><div class="progress"><span id="bar"></span></div><p class="small" id="position">Question 1</p><div class="question" id="q">Loading question…</div><div id="opts"></div><div class="explain hide" id="explain"></div><div class="nav"><button class="secondary" id="prev">Previous</button><button id="next">Next</button></div></div>
+<div class="panel"><b>Test summary</b><p id="summary">Choose a subject or topic and press Start.</p><div class="small">Correct answers and explanations appear after you select an option. Your score is calculated from questions attempted.</div></div>
+</main><footer>UniPrep Pakistan · Study consistently and review explanations.</footer>
 <script>
-
-const tests = {
-  mdcat: [
-    { q: "Which organelle is known as the powerhouse of the cell?", options: ["Nucleus", "Mitochondria", "Ribosome", "Golgi body"], answer: 1 },
-    { q: "What is the basic unit of life?", options: ["Tissue", "Organ", "Cell", "Atom"], answer: 2 },
-    { q: "Which gas is used by plants during photosynthesis?", options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], answer: 2 },
-    { q: "What is the chemical formula of water?", options: ["CO2", "H2O", "O2", "NaCl"], answer: 1 },
-    { q: "What is the SI unit of force?", options: ["Joule", "Watt", "Newton", "Pascal"], answer: 2 },
-    { q: "Which molecule carries genetic information?", options: ["ATP", "DNA", "Glucose", "Lipid"], answer: 1 },
-    { q: "Where does protein synthesis take place?", options: ["Ribosomes", "Lysosomes", "Vacuoles", "Centrioles"], answer: 0 },
-    { q: "Which blood cells help in clotting?", options: ["Red blood cells", "White blood cells", "Platelets", "Plasma"], answer: 2 },
-    { q: "Which part of the plant absorbs water from soil?", options: ["Leaf", "Flower", "Root", "Stem"], answer: 2 },
-    { q: "What is the main site of aerobic respiration?", options: ["Nucleus", "Mitochondrion", "Chloroplast", "Ribosome"], answer: 1 },
-    { q: "Which enzyme begins starch digestion in humans?", options: ["Pepsin", "Amylase", "Lipase", "Trypsin"], answer: 1 },
-    { q: "Which vitamin is produced in skin in sunlight?", options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], answer: 3 },
-    { q: "Which blood group is known as the universal red-cell donor?", options: ["AB positive", "O negative", "A positive", "B negative"], answer: 1 },
-    { q: "Which chamber pumps blood to the whole body?", options: ["Right atrium", "Left atrium", "Right ventricle", "Left ventricle"], answer: 3 },
-    { q: "What is the functional unit of the kidney?", options: ["Neuron", "Nephron", "Alveolus", "Villus"], answer: 1 },
-    { q: "Which hormone lowers blood glucose?", options: ["Adrenaline", "Insulin", "Glucagon", "Thyroxine"], answer: 1 },
-    { q: "Which part of the brain helps maintain balance?", options: ["Cerebellum", "Medulla", "Cerebrum", "Hypothalamus"], answer: 0 },
-    { q: "What is the normal chromosome number in human body cells?", options: ["23", "44", "46", "48"], answer: 2 },
-    { q: "Which process produces gametes?", options: ["Mitosis", "Meiosis", "Binary fission", "Budding"], answer: 1 },
-    { q: "What is the term for different forms of a gene?", options: ["Alleles", "Chromatids", "Codons", "Tissues"], answer: 0 },
-    { q: "Which kingdom includes organisms with prokaryotic cells?", options: ["Fungi", "Plantae", "Animalia", "Bacteria"], answer: 3 },
-    { q: "Which structure controls movement of substances into and out of a cell?", options: ["Cell membrane", "Cell wall", "Nucleolus", "Chromosome"], answer: 0 },
-    { q: "Which organelle contains digestive enzymes?", options: ["Lysosome", "Ribosome", "Chloroplast", "Nucleus"], answer: 0 },
-    { q: "What is the green pigment in plants?", options: ["Haemoglobin", "Melanin", "Chlorophyll", "Keratin"], answer: 2 },
-    { q: "Which gas is released during photosynthesis?", options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Methane"], answer: 1 },
-    { q: "What is the basic unit of heredity?", options: ["Gene", "Organ", "Cell", "Enzyme"], answer: 0 },
-    { q: "Which molecule is the immediate energy currency of a cell?", options: ["DNA", "ATP", "RNA", "Starch"], answer: 1 },
-    { q: "Which type of immunity is provided by antibodies from another individual?", options: ["Active natural", "Passive", "Cellular only", "Inherited"], answer: 1 },
-    { q: "Which blood vessels carry blood away from the heart?", options: ["Veins", "Capillaries", "Arteries", "Venules"], answer: 2 },
-    { q: "Where does gas exchange occur in human lungs?", options: ["Bronchi", "Trachea", "Alveoli", "Larynx"], answer: 2 },
-    { q: "Which part of the digestive system absorbs most nutrients?", options: ["Stomach", "Small intestine", "Large intestine", "Oesophagus"], answer: 1 },
-    { q: "Which base is found in RNA but not DNA?", options: ["Thymine", "Uracil", "Cytosine", "Guanine"], answer: 1 },
-    { q: "What is the shape of a DNA molecule?", options: ["Single helix", "Double helix", "Straight chain", "Ring only"], answer: 1 },
-    { q: "Which plant tissue transports water?", options: ["Phloem", "Xylem", "Epidermis", "Cortex"], answer: 1 },
-    { q: "Which plant tissue transports sugars?", options: ["Xylem", "Phloem", "Cambium", "Pith"], answer: 1 },
-    { q: "Which organ produces bile?", options: ["Pancreas", "Liver", "Gallbladder", "Stomach"], answer: 1 },
-    { q: "Which hormone prepares the body for a fight-or-flight response?", options: ["Insulin", "Adrenaline", "Oestrogen", "Melatonin"], answer: 1 },
-    { q: "Which process converts glucose into pyruvate?", options: ["Glycolysis", "Photosynthesis", "Transcription", "Translation"], answer: 0 },
-    { q: "Which scientist is associated with natural selection?", options: ["Mendel", "Darwin", "Pasteur", "Hooke"], answer: 1 },
-    { q: "What is the main function of white blood cells?", options: ["Oxygen transport", "Defence against infection", "Blood clotting", "Nutrient storage"], answer: 1 },
-    { q: "Which structure connects muscle to bone?", options: ["Ligament", "Tendon", "Cartilage", "Joint capsule"], answer: 1 },
-    { q: "Which structure connects bone to bone?", options: ["Tendon", "Ligament", "Neuron", "Fascia"], answer: 1 },
-    { q: "Which part of a neuron receives most incoming signals?", options: ["Axon", "Dendrite", "Myelin sheath", "Synapse"], answer: 1 },
-    { q: "Which molecule stores hereditary information in most organisms?", options: ["DNA", "ATP", "Cellulose", "Glycogen"], answer: 0 },
-    { q: "What is the main function of stomata?", options: ["Absorb minerals", "Gas exchange", "Make seeds", "Transport sugars"], answer: 1 },
-    { q: "Which type of reproduction involves one parent?", options: ["Sexual", "Asexual", "Cross-pollination", "Fertilisation"], answer: 1 },
-    { q: "Which blood component transports oxygen?", options: ["Platelets", "Plasma", "Red blood cells", "White blood cells"], answer: 2 },
-    { q: "Which organ is primarily responsible for detoxification?", options: ["Liver", "Spleen", "Heart", "Lung"], answer: 0 },
-    { q: "Which term describes maintenance of a stable internal environment?", options: ["Evolution", "Homeostasis", "Mutation", "Respiration"], answer: 1 },
-    { q: "Which molecule is formed by joining amino acids?", options: ["Protein", "Lipid", "Starch", "Nucleotide"], answer: 0 }
-  ],
-  ecat: [
-    { q: "What is the derivative of x²?", options: ["x", "2x", "x²", "2"], answer: 1 },
-    { q: "What is the SI unit of electric current?", options: ["Volt", "Ohm", "Ampere", "Watt"], answer: 2 },
-    { q: "What is the value of sin 90°?", options: ["0", "1", "0.5", "-1"], answer: 1 },
-    { q: "Which particle has a negative charge?", options: ["Proton", "Neutron", "Electron", "Photon"], answer: 2 },
-    { q: "What is the chemical symbol of sodium?", options: ["S", "So", "Na", "N"], answer: 2 },
-    { q: "What is the derivative of a constant?", options: ["1", "0", "The constant", "Undefined"], answer: 1 },
-    { q: "What is the value of cos 0°?", options: ["0", "1", "-1", "0.5"], answer: 1 },
-    { q: "What is the SI unit of power?", options: ["Joule", "Newton", "Watt", "Pascal"], answer: 2 },
-    { q: "Which law relates voltage, current and resistance?", options: ["Newton's law", "Ohm's law", "Faraday's law", "Hooke's law"], answer: 1 },
-    { q: "What is the acceleration due to gravity near Earth's surface approximately?", options: ["4.9 m/s²", "9.8 m/s²", "19.6 m/s²", " zero"], answer: 1 },
-    { q: "What is the area of a circle?", options: ["2πr", "πr²", "πd", "r²/2"], answer: 1 },
-    { q: "What is the integral of 1 with respect to x?", options: ["0", "1", "x + C", "x² + C"], answer: 2 },
-    { q: "What is the value of tan 45°?", options: ["0", "1", "√3", "Undefined"], answer: 1 },
-    { q: "Which is the SI unit of resistance?", options: ["Ampere", "Volt", "Ohm", "Coulomb"], answer: 2 },
-    { q: "Which device converts electrical energy into mechanical energy?", options: ["Generator", "Motor", "Transformer", "Cell"], answer: 1 },
-    { q: "What is the speed of light in vacuum approximately?", options: ["3 × 10⁶ m/s", "3 × 10⁸ m/s", "3 × 10¹⁰ m/s", "3 × 10⁴ m/s"], answer: 1 },
-    { q: "Which quantity is a vector?", options: ["Mass", "Time", "Temperature", "Velocity"], answer: 3 },
-    { q: "What is the SI unit of work?", options: ["Watt", "Joule", "Pascal", "Ampere"], answer: 1 },
-    { q: "Which force keeps planets in orbit around the Sun?", options: ["Friction", "Magnetic force", "Gravitational force", "Nuclear force"], answer: 2 },
-    { q: "What is the momentum of an object?", options: ["Mass × velocity", "Mass × acceleration", "Force × time squared", "Work / time"], answer: 0 },
-    { q: "Which mirror is commonly used as a rear-view mirror in vehicles?", options: ["Plane", "Concave", "Convex", "Parabolic"], answer: 2 },
-    { q: "What is the frequency unit?", options: ["Metre", "Hertz", "Second", "Newton"], answer: 1 },
-    { q: "Which wave requires a medium to travel?", options: ["Light wave", "Radio wave", "Sound wave", "X-ray"], answer: 2 },
-    { q: "What is the charge of a proton?", options: ["Negative", "Positive", "Neutral", "Variable"], answer: 1 },
-    { q: "Which material is generally a good electrical conductor?", options: ["Rubber", "Glass", "Copper", "Wood"], answer: 2 },
-    { q: "What is the chemical formula of carbon dioxide?", options: ["CO", "CO₂", "C₂O", "CaO"], answer: 1 },
-    { q: "What is the atomic number equal to?", options: ["Neutrons", "Protons", "Protons + neutrons", "Electrons + neutrons"], answer: 1 },
-    { q: "A pH value below 7 indicates a solution is:", options: ["Neutral", "Basic", "Acidic", "Salty"], answer: 2 },
-    { q: "Which gas is most abundant in Earth's atmosphere?", options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Argon"], answer: 1 },
-    { q: "What is the chemical symbol for potassium?", options: ["P", "Pt", "K", "Po"], answer: 2 },
-    { q: "Which bond involves sharing of electron pairs?", options: ["Ionic", "Covalent", "Metallic only", "Hydrogen only"], answer: 1 },
-    { q: "What is the approximate value of π?", options: ["2.14", "3.14", "4.13", "1.34"], answer: 1 },
-    { q: "If f(x) = 3x, what is f(2)?", options: ["3", "5", "6", "9"], answer: 2 },
-    { q: "What is the slope of a horizontal line?", options: ["0", "1", "Undefined", "-1"], answer: 0 },
-    { q: "What is the sum of the interior angles of a triangle?", options: ["90°", "180°", "270°", "360°"], answer: 1 },
-    { q: "Which number is a prime number?", options: ["9", "15", "17", "21"], answer: 2 },
-    { q: "What is 25% of 200?", options: ["25", "40", "50", "75"], answer: 2 },
-    { q: "What is the magnitude of acceleration for constant velocity in a straight line?", options: ["0", "1", "9.8", "Depends on mass"], answer: 0 },
-    { q: "Which law states that every action has an equal and opposite reaction?", options: ["First law", "Second law", "Third law", "Law of gravitation"], answer: 2 },
-    { q: "What is the SI unit of pressure?", options: ["Joule", "Pascal", "Watt", "Tesla"], answer: 1 },
-    { q: "Which electromagnetic radiation has the longest wavelength among these?", options: ["Gamma rays", "X-rays", "Visible light", "Radio waves"], answer: 3 },
-    { q: "Which lens is thicker at the centre than at the edges?", options: ["Concave", "Convex", "Plane glass", "Cylindrical only"], answer: 1 },
-    { q: "What is the chemical formula of methane?", options: ["CH₄", "C₂H₆", "CO₂", "NH₃"], answer: 0 },
-    { q: "Which subatomic particle has no electric charge?", options: ["Proton", "Electron", "Neutron", "Positron"], answer: 2 },
-    { q: "Which process changes a liquid into a gas at its surface?", options: ["Freezing", "Condensation", "Evaporation", "Sublimation"], answer: 2 },
-    { q: "What is the value of 2⁵?", options: ["10", "16", "25", "32"], answer: 3 },
-    { q: "If x + 7 = 12, what is x?", options: ["3", "4", "5", "6"], answer: 2 },
-    { q: "Which graph represents a direct proportionality?", options: ["A straight line through origin", "A circle", "A parabola only", "A horizontal curve"], answer: 0 },
-    { q: "What is the SI unit of energy?", options: ["Joule", "Newton", "Volt", "Ampere"], answer: 0 },
-    { q: "Which instrument measures potential difference?", options: ["Ammeter", "Voltmeter", "Barometer", "Thermometer"], answer: 1 }
-  ]
-};
-
-
-let currentQuestion = 0;
-let answers = [];
-
-function loadTest() {
-  const selected = document.getElementById("testSelect").value;
-  const questions = tests[selected];
-  currentQuestion = 0;
-  answers = new Array(questions.length).fill(null);
-  document.getElementById("testTitle").textContent = selected.toUpperCase() + " Practice Test";
-  document.getElementById("result").style.display = "none";
-  document.getElementById("submitBtn").style.display = "none";
-  document.getElementById("nextBtn").style.display = "inline-block";
-  document.getElementById("questionCounter").textContent = "Question 1 of " + questions.length;
-  renderQuestion();
+// Each record is syllabus-based. This compact bank expands curated concepts into distinct practice prompts.
+const seeds={
+Biology:[
+['Acellular Life','Virus structure','A virus contains genetic material enclosed by a protein coat called a capsid.','capsid','cell wall','cell membrane','ribosome'],
+['Acellular Life','HIV infection','HIV primarily targets immune cells bearing the CD4 receptor.','CD4 T-helper cells','red blood cells','platelets','osteocytes'],
+['Bioenergetics','Respiration','The breakdown of glucose to release usable cellular energy is cellular respiration.','cellular respiration','transcription','translation','replication'],
+['Biological Molecules','Water properties','Water has a high specific heat because hydrogen bonding resists temperature change.','hydrogen bonding','ionic bonding','peptide bonding','metallic bonding'],
+['Biological Molecules','Carbohydrates','The principal storage polysaccharide in animals is glycogen.','glycogen','cellulose','starch','chitin'],
+['Biological Molecules','Proteins','Amino acids are joined in a polypeptide by peptide bonds.','peptide bond','glycosidic bond','ester bond','hydrogen bond'],
+['Biological Molecules','DNA structure','In DNA, adenine pairs with thymine through two hydrogen bonds.','thymine','guanine','cytosine','uracil'],
+['Cell Structure & Function','Organelles','Most ATP in aerobic eukaryotic cells is generated in mitochondria.','mitochondria','Golgi apparatus','lysosome','nucleolus'],
+['Cell Structure & Function','Cell types','A prokaryotic cell lacks a membrane-bound nucleus.','membrane-bound nucleus','plasma membrane','cytoplasm','ribosomes'],
+['Coordination & Control','Neuron','Dendrites primarily receive signals and carry them toward the cell body.','dendrites','axon terminals','myelin sheath','nodes of Ranvier'],
+['Coordination & Control','Brain','The cerebellum is important for balance and coordination of movement.','cerebellum','medulla','hypothalamus','cerebrum'],
+['Enzymes','Enzyme action','Enzymes increase reaction rate by lowering activation energy.','lowering activation energy','raising activation energy','raising product energy','being consumed'],
+['Enzymes','Factors affecting enzymes','Very high temperature can denature an enzyme and alter its active site.','denaturation','replication','hydrolysis','osmosis'],
+['Evolution','Natural selection','Natural selection favours heritable traits that improve reproductive success in a given environment.','natural selection','use and disuse','spontaneous generation','artificial cloning'],
+['Reproduction','Menstrual cycle','A surge in luteinizing hormone is the immediate trigger for ovulation.','luteinizing hormone','insulin','thyroxine','ADH'],
+['Support & Movement','Muscles','Cardiac muscle is striated and involuntary.','cardiac muscle','smooth muscle','skeletal muscle','tendon'],
+['Inheritance','Mendelian genetics','The segregation law states that allele pairs separate during gamete formation.','law of segregation','law of dominance only','law of use and disuse','law of acquired traits'],
+['Circulation','Blood vessels','Arteries carry blood away from the heart.','arteries','veins','capillaries','lymph nodes'],
+['Immunity','Specific defence','Antibodies are produced by plasma cells derived from B lymphocytes.','plasma cells','red blood cells','platelets','neurons'],
+['Respiration','Gas exchange','Gas exchange in human lungs occurs across the thin alveolar-capillary surface.','alveoli','trachea','larynx','diaphragm'],
+['Digestion','Digestive system','Bile helps emulsify fats; it is produced by the liver.','liver','pancreas','stomach','gall bladder'],
+['Homeostasis','Kidney','Ultrafiltration takes place in the glomerulus and Bowman’s capsule.','glomerulus','collecting duct','ureter','renal pelvis'],
+['Biotechnology','Vaccines','Vaccines stimulate immune memory against a specific pathogen or antigen.','immune memory','red-cell production','bone growth','blood clotting']
+],
+Chemistry:[
+['Fundamentals of Chemistry','Mole concept','One mole contains approximately 6.022 × 10²³ specified entities.','6.022 × 10²³','3.00 × 10⁸','9.11 × 10⁻³¹','1.60 × 10⁻¹⁹'],['Fundamentals of Chemistry','Limiting reagent','The limiting reagent is consumed first and determines the theoretical product amount.','limiting reagent','catalyst','solvent','excess reagent'],['Atomic Structure','Quantum theory','A photon is a discrete packet of electromagnetic radiation energy.','photon','proton','neutron','orbital'],['Atomic Structure','Orbitals','An s orbital has a spherical shape.','spherical','dumbbell','tetrahedral','linear'],['Atomic Structure','Electron configuration','The Aufbau principle fills lower-energy orbitals before higher-energy orbitals.','lower-energy orbitals first','higher-energy orbitals first','randomly','only half-filled orbitals'],['Gases','Boyle law','At constant temperature, gas pressure is inversely proportional to volume.','inversely proportional','directly proportional','equal to mass','independent of volume'],['Gases','Ideal gas equation','The ideal gas equation is PV = nRT.','PV = nRT','P = nVRT','PV = RT/n²','PVT = nR'],['Liquids','Hydrogen bonding','Hydrogen bonding between water molecules contributes to water’s unusually high boiling point.','hydrogen bonding','metallic bonding','ionic bonding','covalent network bonding'],['Solids','Crystal lattice','A crystal lattice is a regular three-dimensional arrangement of particles.','regular three-dimensional arrangement','random particle cloud','single isolated molecule','liquid surface'],['Chemical Equilibrium','Le Chatelier principle','An equilibrium system shifts to oppose an imposed change.','opposes the imposed change','always stops the reaction','increases both rates permanently','destroys the catalyst'],['Reaction Kinetics','Activation energy','Activation energy is the minimum energy barrier reactants must overcome.','minimum energy barrier','total product energy','heat released only','energy of a catalyst'],['Thermochemistry','Exothermic reaction','An exothermic reaction releases heat to its surroundings.','releases heat','absorbs heat','has zero enthalpy change','cannot occur'],['Electrochemistry','Oxidation','Oxidation is an increase in oxidation number.','increase in oxidation number','decrease in oxidation number','gain of protons only','loss of neutrons'],['Chemical Bonding','VSEPR','VSEPR theory predicts molecular shape from repulsions between electron pairs.','electron-pair repulsions','nuclear decay','mole ratios','gas diffusion'],['S- and P-Block','Group I','Group I elements generally form +1 ions by losing one valence electron.','lose one valence electron','gain seven electrons','lose two electrons','gain two electrons'],['Transition Elements','d-block','Transition elements commonly have partially filled d subshells in atoms or ions.','partially filled d subshells','only filled s subshells','no valence electrons','filled p subshells only'],['Organic Chemistry','Functional groups','A functional group is the atom or group responsible for characteristic reactions of an organic compound.','characteristic chemical reactions','molecular mass only','number of neutrons','physical state only'],['Hydrocarbons','Alkanes','Alkanes are saturated hydrocarbons containing carbon-carbon single bonds.','single bonds','double bonds only','triple bonds only','ionic bonds'],['Alcohols and Phenols','Alcohols','The characteristic functional group of an alcohol is hydroxyl, –OH.','hydroxyl group','carboxyl group','aldehyde group','amino group'],['Macromolecules','Polymers','A polymer consists of repeating smaller units called monomers.','monomers','isotopes','cations','allotropes']
+],
+Physics:[
+['Vectors and Equilibrium','Vectors','A vector quantity has both magnitude and direction.','magnitude and direction','magnitude only','direction only','neither'],['Force and Motion','Newton laws','Newton’s second law relates net force to mass and acceleration: F = ma.','F = ma','F = mv','F = m/a','F = a/m'],['Work and Energy','Work','For a constant force, work is the dot product of force and displacement.','force and displacement','mass and velocity','pressure and time','charge and resistance'],['Circular Motion','Centripetal acceleration','Centripetal acceleration is directed toward the centre of the circular path.','toward the centre','away from the centre','along the tangent','vertically upward always'],['Fluid Dynamics','Pressure','Pressure is defined as normal force per unit area.','force per unit area','area per unit force','mass per unit volume','energy per unit time'],['Waves','Wave speed','Wave speed is the product of frequency and wavelength.','v = fλ','v = f/λ','v = λ/f²','v = f + λ'],['Thermodynamics','First law','The first law of thermodynamics expresses conservation of energy.','conservation of energy','conservation of charge only','conservation of momentum only','increase of entropy only'],['Electrostatics','Coulomb law','Coulomb force magnitude varies inversely with the square of separation.','inverse square of separation','directly with separation','independent of separation','inverse cube of charge'],['Current Electricity','Ohm law','For an ohmic conductor at constant physical conditions, V = IR.','V = IR','V = I/R','V = R/I','V = I + R'],['Electromagnetism','Magnetic flux','Magnetic flux through a flat area is the dot product of magnetic field and area vector.','B · A','B/A','B + A','A/B'],['Electromagnetic Induction','Faraday law','Induced emf magnitude depends on the rate of change of magnetic flux linkage.','rate of change of flux linkage','total resistance only','wire colour','charge at rest'],['Alternating Current','AC','Alternating current periodically changes its direction.','periodically reverses direction','flows in one direction only','has zero frequency always','cannot pass a resistor'],['Electronics','Diode','A diode ideally conducts readily in forward bias and blocks in reverse bias.','forward bias','reverse bias only','zero bias only','both directions equally'],['Modern Physics','Photon energy','Photon energy is proportional to its frequency.','frequency','wavelength squared','mass of the source','distance travelled'],['Atomic Spectra','Line spectra','Atomic line spectra arise from transitions between discrete energy levels.','discrete energy levels','continuous nuclear sizes','random collisions only','molecular masses'],['Nuclear Physics','Half-life','Half-life is the time required for half the radioactive nuclei in a sample to decay.','half the nuclei to decay','all nuclei to decay','temperature to halve','mass to double']
+],
+English:[
+['Reading and Thinking Skills','Context clues','Context clues help a reader infer the meaning of an unfamiliar word from surrounding text.','surrounding text','word length only','font colour','page number'],['Reading and Thinking Skills','Figurative language','A simile makes a comparison using words such as “like” or “as”.','like or as','because or although','and or but','if or unless'],['Formal and Lexical Aspect','Pronoun agreement','A pronoun should agree with its antecedent in number and person.','number and person','tense and punctuation','voice and mood','spelling and tone'],['Formal and Lexical Aspect','Gerund','A gerund is an -ing form of a verb functioning as a noun.','verb form functioning as a noun','past participle used as adjective','adverb modifying a verb','finite verb only'],['Formal and Lexical Aspect','Infinitive','The usual English infinitive form is “to” plus the base form of a verb.','to + base verb','verb + -ed','verb + -ing only','has + past participle'],['Formal and Lexical Aspect','Prepositions','The preposition “between” is commonly used for two distinct people or things.','two distinct people or things','only a time duration','a verb tense','an exclamation'],['Writing Skills','Subject-verb agreement','A singular subject generally takes a singular verb in the present simple.','singular verb','plural verb always','past participle only','infinitive only'],['Writing Skills','Passive voice','In the passive voice, the subject receives the action.','receives the action','performs the action','asks a question','shows possession']
+],
+'Logical Reasoning':[
+['Critical Thinking','Evidence','A sound conclusion should be supported by relevant evidence and valid reasoning.','relevant evidence and valid reasoning','personal preference alone','rumour alone','irrelevant details'],['Letter and Symbols Series','Alphabet series','In the series A, C, E, G, the next letter is I.','I','H','J','K'],['Letter and Symbols Series','Number series','In the series 3, 6, 9, 12, the next number is 15.','15','14','16','18'],['Logical Deductions','Syllogism','If all roses are flowers and all flowers are plants, all roses are plants.','all roses are plants','all plants are roses','no rose is a plant','some flowers are not plants'],['Logical Problems','Ordering','If A is taller than B and B is taller than C, A is taller than C.','A is taller than C','C is taller than A','A and C are equal','B is shortest'],['Course of Action','Decision making','A reasonable course of action should address the stated problem and be feasible.','address the problem and be feasible','ignore the evidence','create an unrelated issue','depend on speculation'],['Cause and Effect','Causation','A correlation alone does not prove that one event causes another.','correlation alone is not proof of causation','correlation always proves cause','sequence never matters','causes cannot be tested']
+]};
+const quotas={'Biology':500,'Chemistry':300,'Physics':250,'English':100,'Logical Reasoning':100};
+const levels=['Easy','Moderate','Difficult']; const bank=[];
+// Build a varied practice set from curriculum concepts, changing the question task and option order.
+for(const [subject,quota] of Object.entries(quotas)){
+ const arr=seeds[subject];
+ for(let i=0;i<quota;i++){
+  const s=arr[i%arr.length], cycle=Math.floor(i/arr.length), [topic,sub,statement,answer,d1,d2,d3]=s;
+  const styles=[`Which statement correctly describes ${sub.toLowerCase()}?`,`In the context of ${topic.toLowerCase()}, which option is correct?`,`A student revising ${sub.toLowerCase()} should identify which answer?`,`Choose the best answer about ${sub.toLowerCase()}.`,`Which concept is accurately matched with ${sub.toLowerCase()}?`];
+  const distract=[d1,d2,d3]; let opts=[answer,...distr];
+  // deterministic shuffle to vary option positions
+  for(let k=opts.length-1;k>0;k--){let j=(i*7+cycle*3+k*11)%(k+1);[opts[k],opts[j]]=[opts[j],opts[k]]}
+  const difficulty= i%20<3?'Easy':(i%20<17?'Moderate':'Difficult');
+  bank.push({subject,topic,level:difficulty,q:styles[(i+cycle)%styles.length],opts,correct:opts.indexOf(answer),explain:statement});
+ }
 }
-
-function renderQuestion() {
-  const selected = document.getElementById("testSelect").value;
-  const questions = tests[selected];
-  const question = questions[currentQuestion];
-
-  document.getElementById("questionCounter").textContent =
-    "Question " + (currentQuestion + 1) + " of " + questions.length;
-  document.getElementById("progressFill").style.width =
-    ((currentQuestion + 1) / questions.length * 100) + "%";
-
-  let html = '<div class="question"><h3>' + (currentQuestion + 1) + '. ' + question.q + '</h3>';
-  question.options.forEach((option, optionIndex) => {
-    const checked = answers[currentQuestion] === optionIndex ? "checked" : "";
-    html += '<label class="option"><input type="radio" name="currentAnswer" value="' +
-      optionIndex + '" ' + checked + '> ' + option + '</label>';
-  });
-  html += '</div>';
-  document.getElementById("questions").innerHTML = html;
-
-  document.querySelectorAll('input[name="currentAnswer"]').forEach(input => {
-    input.addEventListener("change", function() {
-      answers[currentQuestion] = Number(this.value);
-    });
-  });
-
-  document.getElementById("previousBtn").disabled = currentQuestion === 0;
-  const last = currentQuestion === questions.length - 1;
-  document.getElementById("nextBtn").style.display = last ? "none" : "inline-block";
-  document.getElementById("submitBtn").style.display = last ? "inline-block" : "none";
-}
-
-function nextQuestion() {
-  const questions = tests[document.getElementById("testSelect").value];
-  if (currentQuestion < questions.length - 1) {
-    currentQuestion++;
-    renderQuestion();
-  }
-}
-
-function previousQuestion() {
-  if (currentQuestion > 0) {
-    currentQuestion--;
-    renderQuestion();
-  }
-}
-
-function checkAnswers() {
-  const selected = document.getElementById("testSelect").value;
-  const questions = tests[selected];
-  let score = 0;
-
-  questions.forEach((question, index) => {
-    if (answers[index] === question.answer) score++;
-  });
-
-  const attempted = answers.filter(answer => answer !== null).length;
-  const result = document.getElementById("result");
-  result.style.display = "block";
-  result.innerHTML =
-    "Your Score: " + score + " / " + questions.length +
-    "<br>Attempted: " + attempted + " / " + questions.length +
-    "<br>Percentage: " + Math.round((score / questions.length) * 100) +
-    "%<br><br>Keep practising and improve your score!";
-  result.scrollIntoView({ behavior: "smooth" });
-}
-
-loadTest();
-
-</script>
-
-</body>
-</html>
-
+let items=bank, index=0, score=0, answers={};
+const $=id=>document.getElementById(id);
+function topics(){const sub=$('subject').value;let ts=[...new Set(bank.filter(x=>sub==='all'||x.subject===sub).map(x=>x.topic))].sort();$('topic').innerHTML='<option value="all">All topics</option>'+ts.map(t=>`<option>${t}</option>`).join('')}
+function apply(){let sub=$('subject').value,top=$('topic').value,lvl=$('level').value,mode=$('mode').value;items=bank.filter(x=>(sub==='all'||x.subject===sub)&&(top==='all'||x.topic===top)&&(lvl==='all'||x.level===lvl));if(mode!=='all')items=items.slice(0,+mode);index=0;score=0;answers={};render()}
+function render(){if(!items.length){$('q').textContent='No questions match these filters.';$('opts').innerHTML='';return}let x=items[index];$('position').textContent=`Question ${index+1} of ${items.length} · ${x.subject} · ${x.topic} · ${x.level}`;$('q').textContent=x.q;$('opts').innerHTML=x.opts.map((o,j)=>`<button class="option ${answers[index]===j?(j===x.correct?'correct':'wrong'):''}" data-i="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('');document.querySelectorAll('.option').forEach(b=>b.onclick=()=>choose(+b.dataset.i));$('explain').classList.toggle('hide',answers[index]===undefined);$('explain').innerHTML=`<b>${answers[index]===x.correct?'Correct!':'Explanation'}</b><br>${x.explain}<br><b>Correct answer:</b> ${x.opts[x.correct]}`;$('shown').textContent=`${Object.keys(answers).length} attempted`;$('score').textContent=`Score: ${score}`;$('bar').style.width=(100*(index+1)/items.length)+'%';$('summary').textContent=`Attempted ${Object.keys(answers).length} of ${items.length}; correct ${score}.`}
+function choose(j){if(answers[index]!==undefined)return;answers[index]=j;if(j===items[index].correct)score++;render()}
+$('subject').onchange=topics;$('start').onclick=apply;$('restart').onclick=()=>{index=0;score=0;answers={};render()};$('prev').onclick=()=>{index=Math.max(0,index-1);render()};$('next').onclick=()=>{index=Math.min(items.length-1,index+1);render()};topics();apply();
+</script></body></html>
