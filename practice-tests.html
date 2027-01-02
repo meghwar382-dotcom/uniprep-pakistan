@@ -81,8 +81,40 @@
     }
 
     .question h3 {
-      font-size: 17px;
-      margin-bottom: 10px;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .progress-line {
+      background: #e5eee9;
+      border-radius: 20px;
+      height: 9px;
+      overflow: hidden;
+      margin: 14px 0;
+    }
+
+    .progress-fill {
+      background: #087b55;
+      height: 100%;
+      width: 0;
+      transition: width .2s ease;
+    }
+
+    .quiz-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    button:disabled {
+      background: #9aa9a1;
+      cursor: not-allowed;
+    }
+
+    #questionCounter {
+      font-weight: bold;
+      color: #075e45;
     }
 
     .option {
@@ -170,10 +202,15 @@
 
     <p>Choose the correct answer for every question.</p>
 
+    <p id="questionCounter">Question 1 of 50</p>
+    <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
     <div id="questions"></div>
 
-    <button onclick="checkAnswers()">Submit Test</button>
-
+    <div class="quiz-controls">
+      <button id="previousBtn" onclick="previousQuestion()">Previous</button>
+      <button id="nextBtn" onclick="nextQuestion()">Next</button>
+      <button id="submitBtn" onclick="checkAnswers()" style="display:none">Submit Test</button>
+    </div>
     <button onclick="loadTest()">Restart Test</button>
 
     <div id="result"></div>
@@ -190,140 +227,193 @@
 <script>
 
 const tests = {
-
   mdcat: [
-    {
-      q: "Which organelle is known as the powerhouse of the cell?",
-      options: ["Nucleus", "Mitochondria", "Ribosome", "Golgi body"],
-      answer: 1
-    },
-    {
-      q: "What is the basic unit of life?",
-      options: ["Tissue", "Organ", "Cell", "Atom"],
-      answer: 2
-    },
-    {
-      q: "Which gas is used by plants during photosynthesis?",
-      options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
-      answer: 2
-    },
-    {
-      q: "What is the chemical formula of water?",
-      options: ["CO2", "H2O", "O2", "NaCl"],
-      answer: 1
-    },
-    {
-      q: "What is the SI unit of force?",
-      options: ["Joule", "Watt", "Newton", "Pascal"],
-      answer: 2
-    }
+    { q: "Which organelle is known as the powerhouse of the cell?", options: ["Nucleus", "Mitochondria", "Ribosome", "Golgi body"], answer: 1 },
+    { q: "What is the basic unit of life?", options: ["Tissue", "Organ", "Cell", "Atom"], answer: 2 },
+    { q: "Which gas is used by plants during photosynthesis?", options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], answer: 2 },
+    { q: "What is the chemical formula of water?", options: ["CO2", "H2O", "O2", "NaCl"], answer: 1 },
+    { q: "What is the SI unit of force?", options: ["Joule", "Watt", "Newton", "Pascal"], answer: 2 },
+    { q: "Which molecule carries genetic information?", options: ["ATP", "DNA", "Glucose", "Lipid"], answer: 1 },
+    { q: "Where does protein synthesis take place?", options: ["Ribosomes", "Lysosomes", "Vacuoles", "Centrioles"], answer: 0 },
+    { q: "Which blood cells help in clotting?", options: ["Red blood cells", "White blood cells", "Platelets", "Plasma"], answer: 2 },
+    { q: "Which part of the plant absorbs water from soil?", options: ["Leaf", "Flower", "Root", "Stem"], answer: 2 },
+    { q: "What is the main site of aerobic respiration?", options: ["Nucleus", "Mitochondrion", "Chloroplast", "Ribosome"], answer: 1 },
+    { q: "Which enzyme begins starch digestion in humans?", options: ["Pepsin", "Amylase", "Lipase", "Trypsin"], answer: 1 },
+    { q: "Which vitamin is produced in skin in sunlight?", options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], answer: 3 },
+    { q: "Which blood group is known as the universal red-cell donor?", options: ["AB positive", "O negative", "A positive", "B negative"], answer: 1 },
+    { q: "Which chamber pumps blood to the whole body?", options: ["Right atrium", "Left atrium", "Right ventricle", "Left ventricle"], answer: 3 },
+    { q: "What is the functional unit of the kidney?", options: ["Neuron", "Nephron", "Alveolus", "Villus"], answer: 1 },
+    { q: "Which hormone lowers blood glucose?", options: ["Adrenaline", "Insulin", "Glucagon", "Thyroxine"], answer: 1 },
+    { q: "Which part of the brain helps maintain balance?", options: ["Cerebellum", "Medulla", "Cerebrum", "Hypothalamus"], answer: 0 },
+    { q: "What is the normal chromosome number in human body cells?", options: ["23", "44", "46", "48"], answer: 2 },
+    { q: "Which process produces gametes?", options: ["Mitosis", "Meiosis", "Binary fission", "Budding"], answer: 1 },
+    { q: "What is the term for different forms of a gene?", options: ["Alleles", "Chromatids", "Codons", "Tissues"], answer: 0 },
+    { q: "Which kingdom includes organisms with prokaryotic cells?", options: ["Fungi", "Plantae", "Animalia", "Bacteria"], answer: 3 },
+    { q: "Which structure controls movement of substances into and out of a cell?", options: ["Cell membrane", "Cell wall", "Nucleolus", "Chromosome"], answer: 0 },
+    { q: "Which organelle contains digestive enzymes?", options: ["Lysosome", "Ribosome", "Chloroplast", "Nucleus"], answer: 0 },
+    { q: "What is the green pigment in plants?", options: ["Haemoglobin", "Melanin", "Chlorophyll", "Keratin"], answer: 2 },
+    { q: "Which gas is released during photosynthesis?", options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Methane"], answer: 1 },
+    { q: "What is the basic unit of heredity?", options: ["Gene", "Organ", "Cell", "Enzyme"], answer: 0 },
+    { q: "Which molecule is the immediate energy currency of a cell?", options: ["DNA", "ATP", "RNA", "Starch"], answer: 1 },
+    { q: "Which type of immunity is provided by antibodies from another individual?", options: ["Active natural", "Passive", "Cellular only", "Inherited"], answer: 1 },
+    { q: "Which blood vessels carry blood away from the heart?", options: ["Veins", "Capillaries", "Arteries", "Venules"], answer: 2 },
+    { q: "Where does gas exchange occur in human lungs?", options: ["Bronchi", "Trachea", "Alveoli", "Larynx"], answer: 2 },
+    { q: "Which part of the digestive system absorbs most nutrients?", options: ["Stomach", "Small intestine", "Large intestine", "Oesophagus"], answer: 1 },
+    { q: "Which base is found in RNA but not DNA?", options: ["Thymine", "Uracil", "Cytosine", "Guanine"], answer: 1 },
+    { q: "What is the shape of a DNA molecule?", options: ["Single helix", "Double helix", "Straight chain", "Ring only"], answer: 1 },
+    { q: "Which plant tissue transports water?", options: ["Phloem", "Xylem", "Epidermis", "Cortex"], answer: 1 },
+    { q: "Which plant tissue transports sugars?", options: ["Xylem", "Phloem", "Cambium", "Pith"], answer: 1 },
+    { q: "Which organ produces bile?", options: ["Pancreas", "Liver", "Gallbladder", "Stomach"], answer: 1 },
+    { q: "Which hormone prepares the body for a fight-or-flight response?", options: ["Insulin", "Adrenaline", "Oestrogen", "Melatonin"], answer: 1 },
+    { q: "Which process converts glucose into pyruvate?", options: ["Glycolysis", "Photosynthesis", "Transcription", "Translation"], answer: 0 },
+    { q: "Which scientist is associated with natural selection?", options: ["Mendel", "Darwin", "Pasteur", "Hooke"], answer: 1 },
+    { q: "What is the main function of white blood cells?", options: ["Oxygen transport", "Defence against infection", "Blood clotting", "Nutrient storage"], answer: 1 },
+    { q: "Which structure connects muscle to bone?", options: ["Ligament", "Tendon", "Cartilage", "Joint capsule"], answer: 1 },
+    { q: "Which structure connects bone to bone?", options: ["Tendon", "Ligament", "Neuron", "Fascia"], answer: 1 },
+    { q: "Which part of a neuron receives most incoming signals?", options: ["Axon", "Dendrite", "Myelin sheath", "Synapse"], answer: 1 },
+    { q: "Which molecule stores hereditary information in most organisms?", options: ["DNA", "ATP", "Cellulose", "Glycogen"], answer: 0 },
+    { q: "What is the main function of stomata?", options: ["Absorb minerals", "Gas exchange", "Make seeds", "Transport sugars"], answer: 1 },
+    { q: "Which type of reproduction involves one parent?", options: ["Sexual", "Asexual", "Cross-pollination", "Fertilisation"], answer: 1 },
+    { q: "Which blood component transports oxygen?", options: ["Platelets", "Plasma", "Red blood cells", "White blood cells"], answer: 2 },
+    { q: "Which organ is primarily responsible for detoxification?", options: ["Liver", "Spleen", "Heart", "Lung"], answer: 0 },
+    { q: "Which term describes maintenance of a stable internal environment?", options: ["Evolution", "Homeostasis", "Mutation", "Respiration"], answer: 1 },
+    { q: "Which molecule is formed by joining amino acids?", options: ["Protein", "Lipid", "Starch", "Nucleotide"], answer: 0 }
   ],
-
   ecat: [
-    {
-      q: "What is the derivative of x²?",
-      options: ["x", "2x", "x²", "2"],
-      answer: 1
-    },
-    {
-      q: "What is the SI unit of electric current?",
-      options: ["Volt", "Ohm", "Ampere", "Watt"],
-      answer: 2
-    },
-    {
-      q: "What is the value of sin 90°?",
-      options: ["0", "1", "0.5", "-1"],
-      answer: 1
-    },
-    {
-      q: "Which particle has a negative charge?",
-      options: ["Proton", "Neutron", "Electron", "Photon"],
-      answer: 2
-    },
-    {
-      q: "What is the chemical symbol of sodium?",
-      options: ["S", "So", "Na", "N"],
-      answer: 2
-    }
+    { q: "What is the derivative of x²?", options: ["x", "2x", "x²", "2"], answer: 1 },
+    { q: "What is the SI unit of electric current?", options: ["Volt", "Ohm", "Ampere", "Watt"], answer: 2 },
+    { q: "What is the value of sin 90°?", options: ["0", "1", "0.5", "-1"], answer: 1 },
+    { q: "Which particle has a negative charge?", options: ["Proton", "Neutron", "Electron", "Photon"], answer: 2 },
+    { q: "What is the chemical symbol of sodium?", options: ["S", "So", "Na", "N"], answer: 2 },
+    { q: "What is the derivative of a constant?", options: ["1", "0", "The constant", "Undefined"], answer: 1 },
+    { q: "What is the value of cos 0°?", options: ["0", "1", "-1", "0.5"], answer: 1 },
+    { q: "What is the SI unit of power?", options: ["Joule", "Newton", "Watt", "Pascal"], answer: 2 },
+    { q: "Which law relates voltage, current and resistance?", options: ["Newton's law", "Ohm's law", "Faraday's law", "Hooke's law"], answer: 1 },
+    { q: "What is the acceleration due to gravity near Earth's surface approximately?", options: ["4.9 m/s²", "9.8 m/s²", "19.6 m/s²", " zero"], answer: 1 },
+    { q: "What is the area of a circle?", options: ["2πr", "πr²", "πd", "r²/2"], answer: 1 },
+    { q: "What is the integral of 1 with respect to x?", options: ["0", "1", "x + C", "x² + C"], answer: 2 },
+    { q: "What is the value of tan 45°?", options: ["0", "1", "√3", "Undefined"], answer: 1 },
+    { q: "Which is the SI unit of resistance?", options: ["Ampere", "Volt", "Ohm", "Coulomb"], answer: 2 },
+    { q: "Which device converts electrical energy into mechanical energy?", options: ["Generator", "Motor", "Transformer", "Cell"], answer: 1 },
+    { q: "What is the speed of light in vacuum approximately?", options: ["3 × 10⁶ m/s", "3 × 10⁸ m/s", "3 × 10¹⁰ m/s", "3 × 10⁴ m/s"], answer: 1 },
+    { q: "Which quantity is a vector?", options: ["Mass", "Time", "Temperature", "Velocity"], answer: 3 },
+    { q: "What is the SI unit of work?", options: ["Watt", "Joule", "Pascal", "Ampere"], answer: 1 },
+    { q: "Which force keeps planets in orbit around the Sun?", options: ["Friction", "Magnetic force", "Gravitational force", "Nuclear force"], answer: 2 },
+    { q: "What is the momentum of an object?", options: ["Mass × velocity", "Mass × acceleration", "Force × time squared", "Work / time"], answer: 0 },
+    { q: "Which mirror is commonly used as a rear-view mirror in vehicles?", options: ["Plane", "Concave", "Convex", "Parabolic"], answer: 2 },
+    { q: "What is the frequency unit?", options: ["Metre", "Hertz", "Second", "Newton"], answer: 1 },
+    { q: "Which wave requires a medium to travel?", options: ["Light wave", "Radio wave", "Sound wave", "X-ray"], answer: 2 },
+    { q: "What is the charge of a proton?", options: ["Negative", "Positive", "Neutral", "Variable"], answer: 1 },
+    { q: "Which material is generally a good electrical conductor?", options: ["Rubber", "Glass", "Copper", "Wood"], answer: 2 },
+    { q: "What is the chemical formula of carbon dioxide?", options: ["CO", "CO₂", "C₂O", "CaO"], answer: 1 },
+    { q: "What is the atomic number equal to?", options: ["Neutrons", "Protons", "Protons + neutrons", "Electrons + neutrons"], answer: 1 },
+    { q: "A pH value below 7 indicates a solution is:", options: ["Neutral", "Basic", "Acidic", "Salty"], answer: 2 },
+    { q: "Which gas is most abundant in Earth's atmosphere?", options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Argon"], answer: 1 },
+    { q: "What is the chemical symbol for potassium?", options: ["P", "Pt", "K", "Po"], answer: 2 },
+    { q: "Which bond involves sharing of electron pairs?", options: ["Ionic", "Covalent", "Metallic only", "Hydrogen only"], answer: 1 },
+    { q: "What is the approximate value of π?", options: ["2.14", "3.14", "4.13", "1.34"], answer: 1 },
+    { q: "If f(x) = 3x, what is f(2)?", options: ["3", "5", "6", "9"], answer: 2 },
+    { q: "What is the slope of a horizontal line?", options: ["0", "1", "Undefined", "-1"], answer: 0 },
+    { q: "What is the sum of the interior angles of a triangle?", options: ["90°", "180°", "270°", "360°"], answer: 1 },
+    { q: "Which number is a prime number?", options: ["9", "15", "17", "21"], answer: 2 },
+    { q: "What is 25% of 200?", options: ["25", "40", "50", "75"], answer: 2 },
+    { q: "What is the magnitude of acceleration for constant velocity in a straight line?", options: ["0", "1", "9.8", "Depends on mass"], answer: 0 },
+    { q: "Which law states that every action has an equal and opposite reaction?", options: ["First law", "Second law", "Third law", "Law of gravitation"], answer: 2 },
+    { q: "What is the SI unit of pressure?", options: ["Joule", "Pascal", "Watt", "Tesla"], answer: 1 },
+    { q: "Which electromagnetic radiation has the longest wavelength among these?", options: ["Gamma rays", "X-rays", "Visible light", "Radio waves"], answer: 3 },
+    { q: "Which lens is thicker at the centre than at the edges?", options: ["Concave", "Convex", "Plane glass", "Cylindrical only"], answer: 1 },
+    { q: "What is the chemical formula of methane?", options: ["CH₄", "C₂H₆", "CO₂", "NH₃"], answer: 0 },
+    { q: "Which subatomic particle has no electric charge?", options: ["Proton", "Electron", "Neutron", "Positron"], answer: 2 },
+    { q: "Which process changes a liquid into a gas at its surface?", options: ["Freezing", "Condensation", "Evaporation", "Sublimation"], answer: 2 },
+    { q: "What is the value of 2⁵?", options: ["10", "16", "25", "32"], answer: 3 },
+    { q: "If x + 7 = 12, what is x?", options: ["3", "4", "5", "6"], answer: 2 },
+    { q: "Which graph represents a direct proportionality?", options: ["A straight line through origin", "A circle", "A parabola only", "A horizontal curve"], answer: 0 },
+    { q: "What is the SI unit of energy?", options: ["Joule", "Newton", "Volt", "Ampere"], answer: 0 },
+    { q: "Which instrument measures potential difference?", options: ["Ammeter", "Voltmeter", "Barometer", "Thermometer"], answer: 1 }
   ]
-
 };
 
+
+let currentQuestion = 0;
+let answers = [];
+
 function loadTest() {
-
   const selected = document.getElementById("testSelect").value;
-
   const questions = tests[selected];
-
-  document.getElementById("testTitle").textContent =
-    selected.toUpperCase() + " Practice Test";
-
+  currentQuestion = 0;
+  answers = new Array(questions.length).fill(null);
+  document.getElementById("testTitle").textContent = selected.toUpperCase() + " Practice Test";
   document.getElementById("result").style.display = "none";
+  document.getElementById("submitBtn").style.display = "none";
+  document.getElementById("nextBtn").style.display = "inline-block";
+  document.getElementById("questionCounter").textContent = "Question 1 of " + questions.length;
+  renderQuestion();
+}
 
-  let html = "";
+function renderQuestion() {
+  const selected = document.getElementById("testSelect").value;
+  const questions = tests[selected];
+  const question = questions[currentQuestion];
 
-  questions.forEach((question, index) => {
+  document.getElementById("questionCounter").textContent =
+    "Question " + (currentQuestion + 1) + " of " + questions.length;
+  document.getElementById("progressFill").style.width =
+    ((currentQuestion + 1) / questions.length * 100) + "%";
 
-    html += `
-      <div class="question">
-        <h3>${index + 1}. ${question.q}</h3>
-    `;
-
-    question.options.forEach((option, optionIndex) => {
-
-      html += `
-        <label class="option">
-          <input type="radio"
-            name="question${index}"
-            value="${optionIndex}">
-          ${option}
-        </label>
-      `;
-
-    });
-
-    html += "</div>";
-
+  let html = '<div class="question"><h3>' + (currentQuestion + 1) + '. ' + question.q + '</h3>';
+  question.options.forEach((option, optionIndex) => {
+    const checked = answers[currentQuestion] === optionIndex ? "checked" : "";
+    html += '<label class="option"><input type="radio" name="currentAnswer" value="' +
+      optionIndex + '" ' + checked + '> ' + option + '</label>';
   });
-
+  html += '</div>';
   document.getElementById("questions").innerHTML = html;
 
+  document.querySelectorAll('input[name="currentAnswer"]').forEach(input => {
+    input.addEventListener("change", function() {
+      answers[currentQuestion] = Number(this.value);
+    });
+  });
+
+  document.getElementById("previousBtn").disabled = currentQuestion === 0;
+  const last = currentQuestion === questions.length - 1;
+  document.getElementById("nextBtn").style.display = last ? "none" : "inline-block";
+  document.getElementById("submitBtn").style.display = last ? "inline-block" : "none";
+}
+
+function nextQuestion() {
+  const questions = tests[document.getElementById("testSelect").value];
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  }
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
 }
 
 function checkAnswers() {
-
   const selected = document.getElementById("testSelect").value;
-
   const questions = tests[selected];
-
   let score = 0;
 
   questions.forEach((question, index) => {
-
-    const selectedAnswer =
-      document.querySelector(
-        'input[name="question' + index + '"]:checked'
-      );
-
-    if (selectedAnswer &&
-        Number(selectedAnswer.value) === question.answer) {
-      score++;
-    }
-
+    if (answers[index] === question.answer) score++;
   });
 
+  const attempted = answers.filter(answer => answer !== null).length;
   const result = document.getElementById("result");
-
   result.style.display = "block";
-
   result.innerHTML =
     "Your Score: " + score + " / " + questions.length +
-    "<br>Percentage: " +
-    Math.round((score / questions.length) * 100) +
+    "<br>Attempted: " + attempted + " / " + questions.length +
+    "<br>Percentage: " + Math.round((score / questions.length) * 100) +
     "%<br><br>Keep practising and improve your score!";
-
   result.scrollIntoView({ behavior: "smooth" });
-
 }
 
 loadTest();
