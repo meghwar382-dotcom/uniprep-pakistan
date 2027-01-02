@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MDCAT 2025 Master — MCQ Practice Portal</title>
+  <title>MDCAT 2025 Master — Practice Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,22 +14,10 @@
       background-color: #f4f7fb;
       color: #0f172a;
     }
-    /* Custom scrollbar for question palette */
-    .palette-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .palette-scroll::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 9999px;
-    }
-    .palette-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    .option-card {
-      transition: all 0.16s ease-in-out;
-    }
+    .palette-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .palette-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .palette-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .option-card { transition: all 0.16s ease-in-out; }
     .option-card:not(:disabled):hover {
       transform: translateY(-1px);
       border-color: #0ea5e9;
@@ -39,7 +27,25 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Header -->
+  <!-- ADMIN ACTIVE BANNER (HIDDEN IN STUDENT VIEW) -->
+  <div id="adminBanner" class="hidden bg-slate-900 text-amber-300 border-b border-amber-500/40 px-4 py-2 text-xs sm:text-sm font-semibold">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Admin Mode Active — Full Question Bank Management Unlocked</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openAdminPanel()" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+          Manage MCQs
+        </button>
+        <button onclick="logoutAdmin()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition">
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HEADER -->
   <header class="bg-gradient-to-r from-sky-900 via-sky-800 to-teal-700 text-white shadow-md sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer" onclick="goToDashboard()">
@@ -51,106 +57,83 @@
         </div>
         <div>
           <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">MDCAT 2025 Master</h1>
-          <p class="text-xs text-sky-100/90">PM&DC Uniform Curriculum • MCQ Practice Portal (Target: 1,250 MCQs)</p>
+          <p class="text-xs text-sky-100/90">PM&amp;DC Uniform Curriculum • Practice Portal</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="openImportModal()" class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-          </svg>
-          Add / Import MCQs
-        </button>
-        <button onclick="goToDashboard()" class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 transition shadow-sm">
+        <span class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/15 border border-white/25 text-teal-100 hidden sm:inline-flex items-center gap-1.5">
+          🔒 Student Practice Mode
+        </span>
+        <button onclick="goToDashboard()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 transition shadow-sm">
           Dashboard
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Container -->
+  <!-- MAIN CONTAINER -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-    <!-- Toast Notification -->
+    <!-- TOAST NOTIFICATION -->
     <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2 border border-slate-700">
       <span id="toastIcon">✅</span>
       <span id="toastMsg">Message</span>
     </div>
 
-    <!-- VIEW 1: DASHBOARD -->
+    <!-- VIEW 1: DASHBOARD (CLEAN STUDENT VIEW) -->
     <section id="viewDashboard" class="space-y-6">
 
-      <!-- Hero Banner & Quick Actions -->
+      <!-- Hero Banner -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
+        <div class="space-y-2.5 max-w-2xl">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
-            PM&DC Official Syllabus 2025
+            PM&amp;DC Official Syllabus 2025
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Prepare Smarter for MDCAT 2025
           </h2>
           <p class="text-sm sm:text-base text-slate-600">
-            Practice syllabus-aligned MCQs across Biology, Chemistry, Physics, English, and Logical Reasoning with instant Green/Red feedback, clear explanations, and Easy/Moderate/Difficult levels.
+            Practice syllabus-aligned MCQs across Biology, Chemistry, Physics, English, and Logical Reasoning with instant Green/Red feedback, clear explanations, and Easy, Moderate, and Difficult levels.
           </p>
-          <div class="flex flex-wrap gap-3 pt-2 text-xs font-medium text-slate-600">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100">⏱ Exam Duration: 3 Hours</span>
+          <div class="flex flex-wrap gap-2.5 pt-1 text-xs font-medium text-slate-600">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100">⏱ Duration: 3 Hours</span>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100">📝 Official Test: 180 MCQs</span>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100">🎯 Medical Pass: 55% • Dental: 50%</span>
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">No Negative Marking</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold">No Negative Marking</span>
           </div>
         </div>
-        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[230px]">
-          <button onclick="startQuizFromDashboard('ALL')" class="w-full px-5 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold shadow-sm transition flex items-center justify-center gap-2">
+        <div class="flex flex-col gap-3 min-w-[230px]">
+          <button onclick="startQuizFromDashboard('ALL')" class="w-full px-5 py-3.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold shadow-sm transition flex items-center justify-center gap-2">
             <span>🚀 Start Full Practice Test</span>
           </button>
-          <button onclick="openImportModal()" class="w-full px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold transition flex items-center justify-center gap-2">
-            <span>📥 Expand Bank (JSON)</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Overall Target Quota Bar -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <h3 class="text-sm font-bold text-slate-900">Question Bank Capacity & Target Progress</h3>
-            <p class="text-xs text-slate-500">Pre-loaded with authentic MDCAT MCQs. Use <strong>Add / Import MCQs</strong> anytime to expand up to 1,250 questions.</p>
-          </div>
-          <div class="text-right">
-            <span id="totalLoadedBadge" class="text-lg font-extrabold text-sky-700">0</span>
-            <span class="text-sm font-semibold text-slate-400">/ 1,250 Target</span>
-          </div>
-        </div>
-        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-          <div id="overallQuotaBar" class="h-full bg-gradient-to-r from-sky-600 to-teal-500 rounded-full transition-all duration-500" style="width: 5%"></div>
         </div>
       </div>
 
       <!-- Subject Cards Grid (5 Sections) -->
       <div>
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-bold text-slate-900">Subject Sections & Syllabus Quotas</h3>
-          <span class="text-xs font-medium text-slate-500">Click any subject to practice</span>
+          <h3 class="text-lg font-bold text-slate-900">Subject Sections &amp; Syllabus</h3>
+          <span class="text-xs font-medium text-slate-500">Select any subject to begin</span>
         </div>
         <div id="subjectCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <!-- Populated dynamically via JS -->
+          <!-- Populated dynamically -->
         </div>
       </div>
 
-      <!-- Custom Filter Launcher -->
+      <!-- Custom Test & Topic Filter -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-        <h3 class="text-base font-bold text-slate-900 mb-4">Custom Test & Topic Filter</h3>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Custom Test &amp; Topic Filter</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1.5">Subject</label>
             <select id="filterSubject" onchange="updateTopicDropdown()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none">
               <option value="ALL">All Subjects</option>
-              <option value="Biology">Biology (Target: 500)</option>
-              <option value="Chemistry">Chemistry (Target: 300)</option>
-              <option value="Physics">Physics (Target: 250)</option>
-              <option value="English">English (Target: 100)</option>
-              <option value="Logical Reasoning">Logical Reasoning (Target: 100)</option>
+              <option value="Biology">Biology</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Physics">Physics</option>
+              <option value="English">English</option>
+              <option value="Logical Reasoning">Logical Reasoning</option>
             </select>
           </div>
           <div>
@@ -206,7 +189,7 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3">
           <div class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
             ✓ <span id="liveCorrect">0</span>
           </div>
@@ -219,13 +202,11 @@
         </div>
       </div>
 
-      <!-- Quiz Layout: Question Card + Palette Sidebar -->
+      <!-- Quiz Grid: Question Card + Palette Sidebar -->
       <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 items-start">
 
         <!-- Main Question Card -->
         <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
-
-          <!-- Badges Row -->
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div class="flex flex-wrap items-center gap-2">
               <span id="qNumberBadge" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Q1</span>
@@ -235,30 +216,21 @@
             <span id="qDifficultyBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Easy</span>
           </div>
 
-          <!-- Question Text -->
           <div id="qText" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
             Question text will appear here.
           </div>
 
-          <!-- 4 Options Container -->
-          <div id="optionsContainer" class="space-y-3">
-            <!-- Generated dynamically -->
-          </div>
+          <div id="optionsContainer" class="space-y-3"></div>
 
-          <!-- Instant Explanation Box -->
           <div id="explanationBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed">
-            <div class="flex items-center gap-2 font-bold mb-1" id="explanationTitle">
-              Explanation
-            </div>
+            <div class="flex items-center gap-2 font-bold mb-1" id="explanationTitle">Explanation</div>
             <p id="explanationText" class="text-slate-700"></p>
           </div>
 
-          <!-- Navigation Buttons -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
             <button id="btnPrev" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
               ← Previous
             </button>
-
             <div class="flex items-center gap-3">
               <button id="btnSubmit" onclick="submitQuiz()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition shadow-sm">
                 Submit Test
@@ -281,11 +253,9 @@
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Wrong</span>
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Unanswered</span>
           </div>
-          <div id="questionPalette" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[360px] overflow-y-auto palette-scroll pr-1">
-            <!-- Buttons generated dynamically -->
-          </div>
+          <div id="questionPalette" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[360px] overflow-y-auto palette-scroll pr-1"></div>
           <button onclick="submitQuiz()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-            Finish & View Final Result
+            Finish &amp; View Final Result
           </button>
         </aside>
 
@@ -303,7 +273,6 @@
           Great effort! Review your subject-wise breakdown and explanations below.
         </p>
 
-        <!-- Key Stats Grid -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
             <div id="resTotal" class="text-2xl font-extrabold text-slate-900">0</div>
@@ -333,7 +302,7 @@
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
           <button onclick="reviewTest()" class="px-5 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold text-sm transition">
-            🔍 Review Answers & Explanations
+            🔍 Review Answers &amp; Explanations
           </button>
           <button onclick="retakeLastTest()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition">
             🔄 Retake Test
@@ -347,235 +316,326 @@
       <!-- Subject-wise Breakdown -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
         <h3 class="text-base font-bold text-slate-900 mb-4">Subject-wise Performance Breakdown</h3>
-        <div id="subjectBreakdownContainer" class="space-y-4">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="subjectBreakdownContainer" class="space-y-4"></div>
       </div>
 
       <!-- Detailed Review List -->
-      <div id="detailedReviewSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
         <h3 class="text-base font-bold text-slate-900">Detailed Answer Review</h3>
-        <div id="detailedReviewList" class="space-y-4">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="detailedReviewList" class="space-y-4"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- Import / Add MCQs Modal -->
-  <div id="importModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-        <div>
-          <h3 class="text-base font-bold text-slate-900">Add / Import MCQs (JSON)</h3>
-          <p class="text-xs text-slate-500">Expand your question bank up to 1,250+ MCQs. Saved automatically in your browser.</p>
-        </div>
-        <button onclick="closeImportModal()" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600">✕</button>
+  <!-- FOOTER WITH DISCREET ADMIN LOCK LINK -->
+  <footer class="mt-auto py-5 px-4 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>MDCAT 2025 Master • Aligned with <strong>PM&amp;DC Uniform Curriculum MDCAT-2025</strong></p>
+      <button onclick="openAdminAuth()" class="text-[11px] text-slate-400 hover:text-slate-600 transition flex items-center gap-1" title="Admin Access (Ctrl+Shift+A)">
+        <span>🔒</span><span>Admin</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">🔒 Admin Login</h3>
+        <button onclick="closeAdminLogin()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
       </div>
-      <div class="p-6 space-y-4 overflow-y-auto">
-        <div class="text-xs bg-sky-50 border border-sky-200 text-sky-900 rounded-xl p-3">
-          <strong>JSON Format Example:</strong>
-          <pre class="mt-1.5 bg-slate-900 text-emerald-300 p-2.5 rounded-lg overflow-x-auto text-[11px]">[
-  {
-    "subject": "Biology",
-    "topic": "Acellular Life",
-    "difficulty": "Easy",
-    "question": "Which enzyme converts viral RNA into DNA in HIV?",
-    "options": ["DNA polymerase", "Reverse transcriptase", "RNA helicase", "Ligase"],
-    "answer": 1,
-    "explanation": "HIV uses reverse transcriptase to synthesize viral DNA from its RNA genome."
-  }
-]</pre>
-          <p class="mt-1.5">Note: <code>answer</code> is the 0-based index (0=A, 1=B, 2=C, 3=D).</p>
-        </div>
-        <textarea id="importJsonInput" rows="7" placeholder="Paste your JSON array of MCQs here..." class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-sky-500 outline-none"></textarea>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <button onclick="resetCustomMcqs()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
-            Reset Imported MCQs
-          </button>
-          <div class="flex gap-2">
-            <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Cancel</button>
-            <button onclick="importMcqsFromJson()" class="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold transition">Import MCQs</button>
-          </div>
-        </div>
+      <p class="text-xs text-slate-500">Enter the administrator password to manage the MCQ question bank.</p>
+      <input id="adminPasswordInput" type="password" placeholder="Enter Admin Password" onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+      <p id="adminLoginError" class="hidden text-xs font-semibold text-rose-600">Incorrect password. Access denied.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeAdminLogin()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Cancel</button>
+        <button onclick="verifyAdminPassword()" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold">Unlock Admin</button>
       </div>
     </div>
   </div>
 
-  <footer class="mt-auto py-5 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">
-    MDCAT 2025 Master • Aligned with <strong>PM&DC Uniform Curriculum MDCAT-2025</strong> (Biology 500 | Chemistry 300 | Physics 250 | English 100 | Logical Reasoning 100)
-  </footer>
+  <!-- ADMIN MANAGEMENT PANEL MODAL -->
+  <div id="adminPanelModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">Admin Question Bank Manager</h3>
+          <p class="text-xs text-slate-300">Total Questions: <span id="adminTotalCount">0</span> (<span id="adminCustomCount">0</span> custom added)</p>
+        </div>
+        <button onclick="closeAdminPanel()" class="text-slate-300 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-2 gap-2">
+        <button onclick="switchAdminTab('single')" id="tabBtnSingle" class="px-4 py-2 text-xs font-bold rounded-t-lg bg-white text-sky-700 border border-b-0 border-slate-200">+ Add Single MCQ</button>
+        <button onclick="switchAdminTab('bulk')" id="tabBtnBulk" class="px-4 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900">Bulk Import (JSON)</button>
+        <button onclick="switchAdminTab('manage')" id="tabBtnManage" class="px-4 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900">Manage / Export</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+
+        <!-- TAB 1: ADD SINGLE MCQ -->
+        <div id="adminTabSingle" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Subject</label>
+              <select id="addSubject" onchange="updateAdminTopicDropdown()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium">
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+                <option value="English">English</option>
+                <option value="Logical Reasoning">Logical Reasoning</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Unit / Topic</label>
+              <select id="addTopic" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Difficulty</label>
+              <select id="addDifficulty" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium">
+                <option value="Easy">Easy</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Difficult">Difficult</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Question Text</label>
+            <textarea id="addQuestion" rows="2" placeholder="Enter the MCQ question..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="addOpt0" type="text" placeholder="Option A" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input id="addOpt1" type="text" placeholder="Option B" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input id="addOpt2" type="text" placeholder="Option C" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input id="addOpt3" type="text" placeholder="Option D" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Correct Option</label>
+              <select id="addAnswer" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium">
+                <option value="0">Option A</option>
+                <option value="1">Option B</option>
+                <option value="2">Option C</option>
+                <option value="3">Option D</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Short Explanation</label>
+              <input id="addExplanation" type="text" placeholder="Why is this option correct?" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button onclick="addSingleMcq()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition shadow-sm">
+              Save MCQ to Bank
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: BULK IMPORT (JSON) -->
+        <div id="adminTabBulk" class="hidden space-y-3">
+          <p class="text-xs text-slate-600">
+            Paste a JSON array of MCQs below to expand your bank toward 1,250+ questions. Format:
+            <code class="block mt-1 p-2 rounded bg-slate-100 text-[11px] text-slate-800 overflow-x-auto">[{"subject":"Biology","topic":"Enzymes","difficulty":"Easy","question":"...","options":["A","B","C","D"],"answer":0,"explanation":"..."}]</code>
+          </p>
+          <textarea id="bulkJsonInput" rows="8" placeholder="Paste JSON array here..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
+          <div class="flex justify-end">
+            <button onclick="importBulkJson()" class="px-5 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition shadow-sm">
+              Import JSON Array
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: MANAGE & EXPORT -->
+        <div id="adminTabManage" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportBankJson()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+              ⬇ Download Full Bank (JSON)
+            </button>
+            <button onclick="clearCustomMcqs()" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold transition">
+              Delete All Custom MCQs
+            </button>
+          </div>
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold text-slate-700 uppercase">Custom Added MCQs</h4>
+            <div id="customMcqsList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
 
   <script>
     // =========================================================================
-    // 1. PM&DC MDCAT 2025 SYLLABUS CONFIG & QUOTAS
+    // ADMIN PASSWORD CONFIGURATION (Change this before uploading to your site)
     // =========================================================================
-    const SUBJECT_CONFIG = {
-      Biology: {
-        target: 500,
+    const ADMIN_PASSWORD = "MDCAT2025Admin";
+    const STORAGE_KEY_CUSTOM = "mdcat2025_admin_custom_mcqs";
+    const STORAGE_KEY_HISTORY = "mdcat2025_test_history";
+
+    // =========================================================================
+    // 1. IMMUTABLE PM&DC MDCAT 2025 SYLLABUS CONFIG
+    // =========================================================================
+    const SUBJECT_CONFIG = Object.freeze({
+      Biology: Object.freeze({
         weight: "45% (81 MCQs)",
         color: "emerald",
         icon: "🧬",
-        topics: [
+        topics: Object.freeze([
           "Acellular Life", "Bioenergetics", "Biological Molecules", "Cell Structure & Function",
           "Coordination & Control", "Enzymes", "Evolution", "Reproduction",
           "Support & Movement", "Inheritance", "Circulation", "Immunity",
           "Respiration", "Digestion", "Homeostasis", "Biotechnology"
-        ]
-      },
-      Chemistry: {
-        target: 300,
+        ])
+      }),
+      Chemistry: Object.freeze({
         weight: "25% (45 MCQs)",
         color: "sky",
         icon: "⚗️",
-        topics: [
+        topics: Object.freeze([
           "Fundamentals of Chemistry", "Atomic Structure", "Gases", "Liquids", "Solids",
           "Chemical Equilibrium", "Reaction Kinetics", "Thermochemistry", "Electrochemistry",
           "Chemical Bonding", "S- and P-Block Elements", "Transition Elements",
           "Fundamental Principles of Organic Chemistry", "Hydrocarbons", "Alkyl Halides",
           "Alcohols and Phenols", "Aldehydes and Ketones", "Carboxylic Acids",
           "Macromolecules", "Industrial Chemistry"
-        ]
-      },
-      Physics: {
-        target: 250,
+        ])
+      }),
+      Physics: Object.freeze({
         weight: "20% (36 MCQs)",
         color: "violet",
         icon: "⚡",
-        topics: [
+        topics: Object.freeze([
           "Vectors and Equilibrium", "Force and Motion", "Work and Energy",
           "Rotational and Circular Motion", "Fluid Dynamics", "Waves", "Thermodynamics",
           "Electrostatics", "Current Electricity", "Electromagnetism",
           "Electromagnetic Induction", "Alternating Current", "Electronics",
           "Dawn of Modern Physics", "Atomic Spectra", "Nuclear Physics"
-        ]
-      },
-      English: {
-        target: 100,
+        ])
+      }),
+      English: Object.freeze({
         weight: "5% (9 MCQs)",
         color: "amber",
         icon: "📚",
-        topics: [
+        topics: Object.freeze([
           "Reading & Thinking Skills",
           "Formal & Lexical Aspects of Language",
           "Writing Skills"
-        ]
-      },
-      "Logical Reasoning": {
-        target: 100,
+        ])
+      }),
+      "Logical Reasoning": Object.freeze({
         weight: "5% (9 MCQs)",
         color: "rose",
         icon: "🧠",
-        topics: [
+        topics: Object.freeze([
           "Critical Thinking", "Letter & Symbol Series", "Deductions",
           "Logical Problems", "Course of Action", "Cause & Effect"
-        ]
-      }
-    };
+        ])
+      })
+    });
 
     // =========================================================================
-    // 2. PRE-LOADED REAL MDCAT 2025 QUESTION BANK (ALL 5 SUBJECTS)
+    // 2. BUILT-IN FROZEN QUESTION BANK (55 Authentic Syllabus-Aligned MCQs)
     // =========================================================================
-    const BASE_MCQS = [
-      // --- BIOLOGY ---
-      { subject: "Biology", topic: "Acellular Life", difficulty: "Easy", question: "Which enzyme is used by HIV to synthesize DNA from its RNA genome?", options: ["RNA polymerase", "Reverse transcriptase", "DNA ligase", "Helicase"], answer: 1, explanation: "HIV is a retrovirus containing reverse transcriptase, which converts viral RNA into complementary DNA (cDNA)." },
-      { subject: "Biology", topic: "Acellular Life", difficulty: "Moderate", question: "Which of the following is NOT a mode of transmission for HIV?", options: ["Unprotected sexual contact", "Sharing infected needles", "Mosquito bite", "Infected blood transfusion"], answer: 2, explanation: "HIV cannot replicate inside mosquitoes and is not transmitted through insect bites." },
-      { subject: "Biology", topic: "Bioenergetics", difficulty: "Moderate", question: "Which metabolic pathway is common to cellular respiration of glucose, fats, and proteins?", options: ["Glycolysis", "Beta-oxidation", "Krebs cycle (Citric Acid Cycle)", "Deamination"], answer: 2, explanation: "Acetyl-CoA derived from glucose, fatty acids, and amino acids enters the Krebs cycle for oxidation." },
-      { subject: "Biology", topic: "Biological Molecules", difficulty: "Easy", question: "Which carbohydrate is the primary storage polysaccharide in animals?", options: ["Starch", "Cellulose", "Glycogen", "Chitin"], answer: 2, explanation: "Glycogen is stored mainly in the liver and skeletal muscles of animals." },
-      { subject: "Biology", topic: "Biological Molecules", difficulty: "Moderate", question: "Water reaches its maximum density at which temperature?", options: ["0 °C", "4 °C", "25 °C", "100 °C"], answer: 1, explanation: "Due to hydrogen bonding, water has maximum density at 4 °C, allowing aquatic life to survive under ice." },
-      { subject: "Biology", topic: "Cell Structure & Function", difficulty: "Easy", question: "Which organelle is known as the powerhouse of the cell because it synthesizes ATP?", options: ["Golgi apparatus", "Mitochondrion", "Lysosome", "Ribosome"], answer: 1, explanation: "Mitochondria carry out oxidative phosphorylation to generate most of the cell's ATP." },
-      { subject: "Biology", topic: "Cell Structure & Function", difficulty: "Difficult", question: "Which structure is present in prokaryotic cells as well as eukaryotic cells?", options: ["Nuclear membrane", "Endoplasmic reticulum", "70S/80S Ribosomes", "Mitochondria"], answer: 2, explanation: "Both prokaryotes (70S) and eukaryotes (80S) possess ribosomes for protein synthesis, though prokaryotes lack membrane-bound organelles." },
-      { subject: "Biology", topic: "Coordination & Control", difficulty: "Moderate", question: "Which part of the human brain is primarily responsible for coordinating voluntary muscle movement and balance?", options: ["Cerebrum", "Cerebellum", "Medulla oblongata", "Hypothalamus"], answer: 1, explanation: "The cerebellum maintains posture, equilibrium, and smooth coordination of voluntary movements." },
-      { subject: "Biology", topic: "Enzymes", difficulty: "Easy", question: "Non-protein organic cofactors loosely attached to enzymes are called:", options: ["Prosthetic groups", "Coenzymes", "Apoenzymes", "Activators"], answer: 1, explanation: "Coenzymes (often derived from vitamins) are loosely bound organic molecules required for enzyme activity." },
-      { subject: "Biology", topic: "Enzymes", difficulty: "Difficult", question: "A competitive inhibitor affects an enzyme-catalyzed reaction by:", options: ["Decreasing Vmax only", "Increasing Km without changing Vmax", "Decreasing both Vmax and Km", "Binding permanently to the allosteric site"], answer: 1, explanation: "Competitive inhibitors compete with the substrate for the active site; high substrate concentration can still reach Vmax, so apparent Km increases." },
-      { subject: "Biology", topic: "Evolution", difficulty: "Easy", question: "The theory of inheritance of acquired characters was proposed by:", options: ["Charles Darwin", "Jean-Baptiste Lamarck", "Alfred Wallace", "Gregor Mendel"], answer: 1, explanation: "Lamarck proposed that traits acquired during an organism's lifetime through use and disuse are passed to offspring." },
-      { subject: "Biology", topic: "Reproduction", difficulty: "Moderate", question: "Ovulation during the menstrual cycle is directly triggered by a surge in which hormone?", options: ["FSH", "LH (Luteinizing Hormone)", "Progesterone", "Oxytocin"], answer: 1, explanation: "A sharp peak in LH around day 14 of the menstrual cycle triggers the release of the secondary oocyte (ovulation)." },
-      { subject: "Biology", topic: "Support & Movement", difficulty: "Moderate", question: "Which protein in the sarcomere binds calcium ions (Ca²⁺) to expose myosin-binding sites on actin?", options: ["Myosin", "Tropomyosin", "Troponin", "Titin"], answer: 2, explanation: "Calcium binds to troponin, causing tropomyosin to shift and expose active binding sites on actin filaments." },
-      { subject: "Biology", topic: "Inheritance", difficulty: "Easy", question: "Hemophilia is an example of which type of inheritance?", options: ["Autosomal dominant", "Autosomal recessive", "X-linked recessive", "Y-linked"], answer: 2, explanation: "Hemophilia is caused by a recessive allele located on the X chromosome." },
-      { subject: "Biology", topic: "Circulation", difficulty: "Moderate", question: "Which blood vessels carry oxygenated blood from the lungs to the left atrium of the heart?", options: ["Pulmonary arteries", "Pulmonary veins", "Superior vena cava", "Aorta"], answer: 1, explanation: "Pulmonary veins are the only veins that carry oxygenated blood from the lungs to the left atrium." },
-      { subject: "Biology", topic: "Immunity", difficulty: "Easy", question: "Which type of white blood cells produce antibodies in the specific (adaptive) immune response?", options: ["Neutrophils", "Macrophages", "B-lymphocytes (Plasma cells)", "Eosinophils"], answer: 2, explanation: "Activated B-lymphocytes differentiate into plasma cells that secrete specific antibodies (immunoglobulins)." },
-      { subject: "Biology", topic: "Respiration", difficulty: "Moderate", question: "Gas exchange in human lungs occurs primarily across the walls of:", options: ["Bronchi", "Trachea", "Alveoli", "Larynx"], answer: 2, explanation: "Alveoli are thin-walled, richly vascularized air sacs where O₂ and CO₂ diffuse across the respiratory membrane." },
-      { subject: "Biology", topic: "Digestion", difficulty: "Easy", question: "Which enzyme in the stomach initiates the digestion of proteins?", options: ["Amylase", "Pepsin", "Lipase", "Trypsin"], answer: 1, explanation: "Pepsin (activated from pepsinogen by HCl) breaks proteins down into peptides in the acidic stomach." },
-      { subject: "Biology", topic: "Homeostasis", difficulty: "Difficult", question: "In the nephron, which two capillary beds are involved in urine formation?", options: ["Pulmonary and systemic capillaries", "Glomerular and peritubular capillaries", "Hepatic and renal capillaries", "Lymphatic and alveolar capillaries"], answer: 1, explanation: "Glomerular capillaries perform ultrafiltration, while peritubular capillaries carry out selective reabsorption and tubular secretion." },
-      { subject: "Biology", topic: "Biotechnology", difficulty: "Moderate", question: "Which biotechnological tool is used to diagnose genetic diseases by hybridizing with a specific DNA or RNA sequence?", options: ["DNA/RNA Probe", "Antibiotics", "Statin", "Antigen"], answer: 0, explanation: "Labeled single-stranded DNA or RNA probes bind specifically to complementary target sequences for disease diagnosis." },
+    const BASE_MCQS = Object.freeze([
+      // BIOLOGY (16)
+      { subject: "Biology", topic: "Acellular Life", difficulty: "Easy", question: "HIV primarily attacks and destroys which type of immune cells?", options: ["Helper T-lymphocytes (CD4+)", "Red blood cells", "Platelets", "Eosinophils"], answer: 0, explanation: "HIV binds to CD4 receptors found primarily on Helper T-lymphocytes, weakening cell-mediated immunity." },
+      { subject: "Biology", topic: "Bioenergetics", difficulty: "Moderate", question: "In cellular respiration, proteins enter the pathway after being converted into:", options: ["Glucose", "Amino acids and then deaminated", "Fatty acids", "Glycerol"], answer: 1, explanation: "Proteins are hydrolyzed into amino acids, deaminated, and enter glycolysis or the Krebs cycle as keto acids." },
+      { subject: "Biology", topic: "Biological Molecules", difficulty: "Easy", question: "Which property of water allows it to resist rapid temperature changes in living organisms?", options: ["High specific heat capacity", "Low polarity", "High density as ice", "Non-polar nature"], answer: 0, explanation: "Hydrogen bonding gives water a high specific heat capacity, buffering organisms against thermal fluctuations." },
+      { subject: "Biology", topic: "Biological Molecules", difficulty: "Moderate", question: "Which of the following is a disaccharide composed of glucose and fructose?", options: ["Maltose", "Lactose", "Sucrose", "Cellulose"], answer: 2, explanation: "Sucrose (cane sugar) is a disaccharide formed by joining alpha-glucose and beta-fructose." },
+      { subject: "Biology", topic: "Biological Molecules", difficulty: "Difficult", question: "According to the Watson and Crick model, how many hydrogen bonds form between Guanine and Cytosine in DNA?", options: ["One", "Two", "Three", "Four"], answer: 2, explanation: "Guanine pairs with Cytosine via three hydrogen bonds, while Adenine pairs with Thymine via two." },
+      { subject: "Biology", topic: "Cell Structure & Function", difficulty: "Easy", question: "Which organelle is known as the powerhouse of the cell because it synthesizes ATP?", options: ["Golgi apparatus", "Mitochondria", "Lysosome", "Ribosome"], answer: 1, explanation: "Mitochondria carry out oxidative phosphorylation and the Krebs cycle to generate most cellular ATP." },
+      { subject: "Biology", topic: "Coordination & Control", difficulty: "Moderate", question: "Which part of the human brain is primarily responsible for coordinating balance and posture?", options: ["Cerebrum", "Medulla oblongata", "Cerebellum", "Thalamus"], answer: 2, explanation: "The cerebellum integrates sensory information to coordinate voluntary movement, posture, and balance." },
+      { subject: "Biology", topic: "Enzymes", difficulty: "Moderate", question: "A competitive inhibitor reduces the rate of an enzyme-catalyzed reaction by:", options: ["Binding permanently to the allosteric site", "Competing with the substrate for the active site", "Denaturing the enzyme protein", "Lowering the temperature"], answer: 1, explanation: "Competitive inhibitors resemble the substrate and bind reversibly to the active site." },
+      { subject: "Biology", topic: "Evolution", difficulty: "Easy", question: "Who proposed the theory of inheritance of acquired characteristics?", options: ["Charles Darwin", "Jean-Baptiste Lamarck", "Gregor Mendel", "Alfred Wallace"], answer: 1, explanation: "Lamarck proposed that traits acquired through use and disuse during an organism's life are inherited." },
+      { subject: "Biology", topic: "Reproduction", difficulty: "Moderate", question: "Which hormone triggers ovulation in the human female menstrual cycle?", options: ["FSH", "LH (Luteinizing Hormone)", "Progesterone", "Oxytocin"], answer: 1, explanation: "A sharp surge in LH around day 14 triggers the release of the secondary oocyte from the Graafian follicle." },
+      { subject: "Biology", topic: "Support & Movement", difficulty: "Easy", question: "Which type of muscle is striated, branched, and involuntary?", options: ["Skeletal muscle", "Smooth muscle", "Cardiac muscle", "Voluntary muscle"], answer: 2, explanation: "Cardiac muscle found in the heart has striations, branching fibers, intercalated discs, and involuntary control." },
+      { subject: "Biology", topic: "Inheritance", difficulty: "Difficult", question: "Hemophilia is inherited as which type of genetic disorder?", options: ["Autosomal dominant", "Autosomal recessive", "X-linked recessive", "Y-linked"], answer: 2, explanation: "Hemophilia is an X-linked recessive trait, meaning males are more frequently affected than females." },
+      { subject: "Biology", topic: "Circulation", difficulty: "Moderate", question: "Which blood vessels carry oxygenated blood from the lungs back to the left atrium of the heart?", options: ["Pulmonary arteries", "Pulmonary veins", "Superior vena cava", "Aorta"], answer: 1, explanation: "Pulmonary veins are unique among veins because they carry oxygenated blood from the lungs to the heart." },
+      { subject: "Biology", topic: "Respiration", difficulty: "Easy", question: "Gas exchange in the human lungs takes place across the walls of the:", options: ["Bronchi", "Trachea", "Alveoli", "Larynx"], answer: 2, explanation: "Alveoli provide a vast, thin, moist surface area surrounded by capillaries for diffusion of O2 and CO2." },
+      { subject: "Biology", topic: "Homeostasis", difficulty: "Moderate", question: "Which capillary bed in the kidney is primarily responsible for ultrafiltration?", options: ["Peritubular capillaries", "Vasa recta", "Glomerular capillaries", "Pulmonary capillaries"], answer: 2, explanation: "High hydrostatic pressure inside the glomerular capillaries drives glomerular filtration into Bowman's capsule." },
+      { subject: "Biology", topic: "Biotechnology", difficulty: "Difficult", question: "Monoclonal antibodies are primarily useful in medicine because they:", options: ["Produce insulin directly", "Bind specifically to a single epitope/antigen", "Digest cellulose in the gut", "Replace red blood cells"], answer: 1, explanation: "Monoclonal antibodies are identical clones that target one specific antigen for precise diagnosis and therapy." },
 
-      // --- CHEMISTRY ---
-      { subject: "Chemistry", topic: "Fundamentals of Chemistry", difficulty: "Easy", question: "One mole of any gas at STP (Standard Temperature and Pressure) occupies a volume of:", options: ["11.2 dm³", "22.414 dm³", "24.0 dm³", "44.8 dm³"], answer: 1, explanation: "By Avogadro's law, 1 mole of an ideal gas occupies 22.414 dm³ (liters) at 0 °C and 1 atm." },
-      { subject: "Chemistry", topic: "Atomic Structure", difficulty: "Easy", question: "What is the shape of an s-orbital?", options: ["Dumbbell", "Double dumbbell", "Spherical", "Linear"], answer: 2, explanation: "All s-orbitals (l = 0) are spherically symmetrical around the nucleus." },
-      { subject: "Chemistry", topic: "Atomic Structure", difficulty: "Moderate", question: "Which rule states that electrons fill degenerate orbitals singly with parallel spins before pairing?", options: ["Aufbau principle", "Pauli exclusion principle", "Hund's rule", "Octet rule"], answer: 2, explanation: "Hund's rule of maximum multiplicity minimizes electron-electron repulsion in degenerate orbitals." },
-      { subject: "Chemistry", topic: "Gases", difficulty: "Easy", question: "What is the value of absolute zero on the Celsius scale?", options: ["0 °C", "-100 °C", "-273.15 °C", "-373.15 °C"], answer: 2, explanation: "Absolute zero is 0 K, which corresponds to -273.15 °C." },
-      { subject: "Chemistry", topic: "Liquids", difficulty: "Moderate", question: "Which of the following molecules exhibits the strongest intermolecular hydrogen bonding?", options: ["HCl", "H₂S", "HF", "CH₄"], answer: 2, explanation: "Fluorine is the most electronegative element, creating very strong hydrogen bonds between HF molecules." },
-      { subject: "Chemistry", topic: "Solids", difficulty: "Moderate", question: "The energy released when one mole of an ionic crystal is formed from its gaseous ions is called:", options: ["Ionization energy", "Lattice energy", "Hydration energy", "Electron affinity"], answer: 1, explanation: "Lattice energy measures the strength of electrostatic attraction in an ionic crystal lattice." },
-      { subject: "Chemistry", topic: "Chemical Equilibrium", difficulty: "Easy", question: "In Haber's process for synthesizing ammonia (N₂ + 3H₂ ⇌ 2NH₃), adding a catalyst:", options: ["Shifts equilibrium to the right", "Shifts equilibrium to the left", "Increases the rate of reaching equilibrium", "Changes the value of Kc"], answer: 2, explanation: "A catalyst speeds up both forward and reverse reactions equally, helping reach equilibrium faster without shifting its position." },
-      { subject: "Chemistry", topic: "Reaction Kinetics", difficulty: "Moderate", question: "The minimum energy required by colliding reactant molecules to form an activated complex is called:", options: ["Enthalpy", "Internal energy", "Activation energy", "Bond energy"], answer: 2, explanation: "Activation energy (Ea) is the energy barrier reactants must overcome to react." },
-      { subject: "Chemistry", topic: "Thermochemistry", difficulty: "Difficult", question: "According to Hess's Law, the total enthalpy change of a chemical reaction depends only on:", options: ["The reaction pathway", "The initial and final states", "The presence of a catalyst", "The rate of reaction"], answer: 1, explanation: "Enthalpy is a state function, so ΔH is independent of the route taken between reactants and products." },
-      { subject: "Chemistry", topic: "Electrochemistry", difficulty: "Easy", question: "What is the standard electrode potential assigned to the Standard Hydrogen Electrode (SHE)?", options: ["+1.00 V", "-1.00 V", "0.00 V", "+0.76 V"], answer: 2, explanation: "By convention, the Standard Hydrogen Electrode (SHE) is given a reference potential of exactly 0.00 V." },
-      { subject: "Chemistry", topic: "Chemical Bonding", difficulty: "Moderate", question: "According to VSEPR theory, the geometry of a methane (CH₄) molecule is:", options: ["Trigonal planar", "Linear", "Tetrahedral", "Trigonal pyramidal"], answer: 2, explanation: "CH₄ has 4 bonding pairs and 0 lone pairs around carbon, resulting in a tetrahedral shape (109.5°)." },
-      { subject: "Chemistry", topic: "S- and P-Block Elements", difficulty: "Moderate", question: "Which trend generally increases across a period from left to right in the periodic table?", options: ["Atomic radius", "Metallic character", "Ionization energy", "Shielding effect"], answer: 2, explanation: "Increased effective nuclear charge across a period holds valence electrons more tightly, raising ionization energy." },
-      { subject: "Chemistry", topic: "Hydrocarbons", difficulty: "Moderate", question: "What type of reaction is characteristic of benzene and other aromatic hydrocarbons?", options: ["Free radical substitution", "Electrophilic aromatic substitution", "Nucleophilic addition", "Beta-elimination"], answer: 1, explanation: "Benzene undergoes electrophilic substitution (e.g., nitration, halogenation) to preserve its stable aromatic ring." },
-      { subject: "Chemistry", topic: "Alkyl Halides", difficulty: "Difficult", question: "Which nucleophilic substitution mechanism occurs in a single concerted step with inversion of configuration?", options: ["SN1", "SN2", "E1", "Free radical"], answer: 1, explanation: "SN2 is bimolecular and concerted, producing a Walden inversion at the chiral carbon." },
-      { subject: "Chemistry", topic: "Alcohols and Phenols", difficulty: "Easy", question: "Why is phenol more acidic than ethanol?", options: ["Phenol has a lower molar mass", "Phenoxide ion is stabilized by resonance", "Ethanol has hydrogen bonding", "Phenol contains a carbonyl group"], answer: 1, explanation: "Delocalization of the negative charge over the benzene ring stabilizes the phenoxide ion, making H⁺ loss easier." },
+      // CHEMISTRY (12)
+      { subject: "Chemistry", topic: "Fundamentals of Chemistry", difficulty: "Easy", question: "How many particles are present in one mole of any substance (Avogadro's number)?", options: ["6.022 × 10²³", "3.011 × 10²³", "6.022 × 10²²", "1.602 × 10⁻¹⁹"], answer: 0, explanation: "One mole contains 6.022 × 10²³ representative particles (atoms, molecules, or ions)." },
+      { subject: "Chemistry", topic: "Atomic Structure", difficulty: "Moderate", question: "Which rule states that electrons occupy degenerate orbitals singly with parallel spins before pairing?", options: ["Aufbau principle", "Pauli Exclusion principle", "Hund's rule", "Heisenberg principle"], answer: 2, explanation: "Hund's rule minimizes electron-electron repulsion by placing one electron in each degenerate orbital first." },
+      { subject: "Chemistry", topic: "Gases", difficulty: "Easy", question: "According to Boyle's Law, at constant temperature, the volume of a given mass of gas is:", options: ["Directly proportional to pressure", "Inversely proportional to pressure", "Independent of pressure", "Proportional to P²"], answer: 1, explanation: "Boyle's Law states P ∝ 1/V at constant temperature (PV = constant)." },
+      { subject: "Chemistry", topic: "Liquids", difficulty: "Moderate", question: "Water shows its maximum density at which temperature?", options: ["0 °C", "4 °C", "25 °C", "100 °C"], answer: 1, explanation: "Due to hydrogen-bonded cage-like structures below 4 °C, water is densest at 4 °C." },
+      { subject: "Chemistry", topic: "Solids", difficulty: "Moderate", question: "The energy released when one mole of an ionic crystal is formed from its gaseous ions is called:", options: ["Ionization energy", "Lattice energy", "Activation energy", "Bond energy"], answer: 1, explanation: "Lattice energy measures the strength of electrostatic attraction in an ionic crystal lattice." },
+      { subject: "Chemistry", topic: "Chemical Equilibrium", difficulty: "Moderate", question: "In the Haber process (N₂ + 3H₂ ⇌ 2NH₃, ΔH = -ve), ammonia yield increases by:", options: ["Increasing temperature and decreasing pressure", "Decreasing temperature and increasing pressure", "Adding a noble gas at constant volume", "Removing N₂"], answer: 1, explanation: "By Le Chatelier's principle, lower temperature favors the exothermic forward reaction and higher pressure favors fewer moles of gas." },
+      { subject: "Chemistry", topic: "Reaction Kinetics", difficulty: "Difficult", question: "The minimum amount of energy required by colliding reactants to form an activated complex is:", options: ["Kinetic energy", "Activation energy", "Enthalpy change", "Bond energy"], answer: 1, explanation: "Activation energy (Ea) is the energy barrier reactants must overcome to react." },
+      { subject: "Chemistry", topic: "Thermochemistry", difficulty: "Easy", question: "A chemical reaction that absorbs heat from its surroundings is called:", options: ["Exothermic", "Endothermic", "Spontaneous", "Neutralization"], answer: 1, explanation: "Endothermic reactions have positive ΔH because the system absorbs thermal energy." },
+      { subject: "Chemistry", topic: "Electrochemistry", difficulty: "Moderate", question: "What is the standard electrode potential assigned to the Standard Hydrogen Electrode (SHE)?", options: ["+1.00 V", "-1.00 V", "0.00 V", "+0.76 V"], answer: 2, explanation: "SHE is defined as the reference electrode with a standard potential of exactly 0.00 volts." },
+      { subject: "Chemistry", topic: "Chemical Bonding", difficulty: "Easy", question: "According to VSEPR theory, the shape of a methane (CH₄) molecule is:", options: ["Linear", "Trigonal planar", "Tetrahedral", "Bent"], answer: 2, explanation: "CH₄ has 4 bonding pairs and 0 lone pairs around carbon, giving a tetrahedral geometry (109.5°)." },
+      { subject: "Chemistry", topic: "Hydrocarbons", difficulty: "Difficult", question: "Benzene typically undergoes which type of chemical reaction?", options: ["Free radical substitution", "Electrophilic aromatic substitution", "Nucleophilic addition", "Simple elimination"], answer: 1, explanation: "The delocalized pi-electron ring of benzene stabilizes the system, favoring electrophilic substitution." },
+      { subject: "Chemistry", topic: "Carboxylic Acids", difficulty: "Moderate", question: "When a carboxylic acid reacts with an alcohol in the presence of an acid catalyst, it forms:", options: ["An aldehyde", "A ketone", "An ester", "An alkane"], answer: 2, explanation: "This condensation reaction is called esterification and produces an ester and water." },
 
-      // --- PHYSICS ---
-      { subject: "Physics", topic: "Vectors and Equilibrium", difficulty: "Easy", question: "The scalar (dot) product of two perpendicular vectors A and B is:", options: ["AB", "-AB", "0", "AB sinθ"], answer: 2, explanation: "A · B = AB cos(90°) = 0." },
-      { subject: "Physics", topic: "Force and Motion", difficulty: "Easy", question: "At what launch angle does an ideal projectile achieve its maximum horizontal range?", options: ["30°", "45°", "60°", "90°"], answer: 1, explanation: "Since Range R = (v² sin 2θ)/g, sin(2θ) is maximum (1) when 2θ = 90°, i.e., θ = 45°." },
-      { subject: "Physics", topic: "Force and Motion", difficulty: "Moderate", question: "In a perfectly elastic collision between two bodies in one dimension:", options: ["Only kinetic energy is conserved", "Only momentum is conserved", "Both momentum and kinetic energy are conserved", "Neither is conserved"], answer: 2, explanation: "In an elastic collision, both total linear momentum and total kinetic energy remain constant." },
-      { subject: "Physics", topic: "Work and Energy", difficulty: "Easy", question: "Power is expressed as the scalar product of which two quantities?", options: ["Force and displacement", "Force and velocity", "Mass and acceleration", "Momentum and time"], answer: 1, explanation: "Instantaneous power P = F · v." },
-      { subject: "Physics", topic: "Rotational and Circular Motion", difficulty: "Moderate", question: "One complete revolution is equal to how many radians?", options: ["π rad", "2π rad", "π/2 rad", "180 rad"], answer: 1, explanation: "360 degrees (1 revolution) equals 2π radians." },
-      { subject: "Physics", topic: "Fluid Dynamics", difficulty: "Moderate", question: "The equation of continuity (A₁v₁ = A₂v₂) for an ideal fluid is a statement of the law of conservation of:", options: ["Energy", "Momentum", "Mass", "Angular momentum"], answer: 2, explanation: "For an incompressible fluid, mass entering per unit time equals mass leaving per unit time." },
-      { subject: "Physics", topic: "Waves", difficulty: "Easy", question: "If a wave has a frequency of 50 Hz and a wavelength of 2 m, its speed is:", options: ["25 m/s", "52 m/s", "100 m/s", "0.04 m/s"], answer: 2, explanation: "Using v = fλ = 50 Hz × 2 m = 100 m/s." },
-      { subject: "Physics", topic: "Waves", difficulty: "Difficult", question: "Laplace corrected Newton's formula for the speed of sound in air by assuming the process is:", options: ["Isothermal", "Isobaric", "Adiabatic", "Isochoric"], answer: 2, explanation: "Because compressions and rarefactions occur rapidly in sound waves, heat does not escape; thus it is adiabatic." },
-      { subject: "Physics", topic: "Thermodynamics", difficulty: "Moderate", question: "For an ideal gas, the relation between molar specific heats at constant pressure (Cp) and constant volume (Cv) is:", options: ["Cp + Cv = R", "Cp - Cv = R", "Cp / Cv = R", "Cv - Cp = R"], answer: 1, explanation: "Mayer's relation states that Cp − Cv = R." },
-      { subject: "Physics", topic: "Electrostatics", difficulty: "Easy", question: "According to Coulomb's law, when a dielectric medium is placed between two point charges, the electrostatic force:", options: ["Increases", "Decreases", "Remains the same", "Becomes infinite"], answer: 1, explanation: "F_med = F_vac / εr, where εr > 1, so the force decreases." },
-      { subject: "Physics", topic: "Current Electricity", difficulty: "Moderate", question: "Maximum power is transferred from a source of internal resistance r to an external load resistance R when:", options: ["R = 0", "R = r", "R = 2r", "R = r/2"], answer: 1, explanation: "By the maximum power transfer theorem, Pmax occurs when load resistance R equals internal resistance r." },
-      { subject: "Physics", topic: "Electromagnetic Induction", difficulty: "Moderate", question: "Lenz's law is a direct consequence of the law of conservation of:", options: ["Charge", "Mass", "Energy", "Angular momentum"], answer: 2, explanation: "Induced current opposes the change causing it so that mechanical work is converted into electrical energy." },
-      { subject: "Physics", topic: "Electronics", difficulty: "Easy", question: "Which semiconductor device is used to convert alternating current (AC) into direct current (DC) during rectification?", options: ["Resistor", "Capacitor", "Diode (PN Junction)", "Transformer"], answer: 2, explanation: "A PN junction diode conducts only when forward biased, allowing half-wave or full-wave rectification." },
-      { subject: "Physics", topic: "Nuclear Physics", difficulty: "Moderate", question: "The relation between the decay constant (λ) and half-life (T½) of a radioactive element is:", options: ["λ = 0.693 × T½", "λ = 0.693 / T½", "λ = T½ / 0.693", "λ = 1 / T½"], answer: 1, explanation: "Decay constant λ = ln(2) / T½ ≈ 0.693 / T½." },
+      // PHYSICS (12)
+      { subject: "Physics", topic: "Vectors and Equilibrium", difficulty: "Easy", question: "The scalar (dot) product of two perpendicular vectors is always:", options: ["Maximum", "Zero", "Negative", "Equal to their sum"], answer: 1, explanation: "A·B = AB cos(90°) = 0." },
+      { subject: "Physics", topic: "Force and Motion", difficulty: "Moderate", question: "At what launch angle does an ideal projectile achieve its maximum horizontal range?", options: ["30°", "45°", "60°", "90°"], answer: 1, explanation: "Range R = (v₀² sin 2θ)/g is maximum when sin 2θ = 1, which occurs at θ = 45°." },
+      { subject: "Physics", topic: "Force and Motion", difficulty: "Moderate", question: "In a perfectly elastic one-dimensional collision, the relative speed of approach is:", options: ["Zero", "Half the speed of separation", "Equal to the relative speed of separation", "Double the speed of separation"], answer: 2, explanation: "Both momentum and kinetic energy are conserved in a perfectly elastic collision." },
+      { subject: "Physics", topic: "Work and Energy", difficulty: "Easy", question: "Power is expressed as the scalar product of which two quantities?", options: ["Force and displacement", "Force and velocity", "Mass and acceleration", "Momentum and time"], answer: 1, explanation: "P = W/t = F·d/t = F·v." },
+      { subject: "Physics", topic: "Rotational and Circular Motion", difficulty: "Easy", question: "One complete revolution is equal to how many radians?", options: ["π rad", "2π rad", "π/2 rad", "4π rad"], answer: 1, explanation: "360° = 2π radians." },
+      { subject: "Physics", topic: "Fluid Dynamics", difficulty: "Moderate", question: "The equation of continuity (Av = constant) is a direct consequence of conservation of:", options: ["Energy", "Mass", "Momentum", "Angular momentum"], answer: 1, explanation: "For an incompressible fluid in steady flow, the mass entering per second equals the mass leaving." },
+      { subject: "Physics", topic: "Waves", difficulty: "Moderate", question: "If a wave has a frequency of 50 Hz and a wavelength of 2 m, its speed is:", options: ["25 m/s", "52 m/s", "100 m/s", "200 m/s"], answer: 2, explanation: "Using v = fλ = 50 Hz × 2 m = 100 m/s." },
+      { subject: "Physics", topic: "Thermodynamics", difficulty: "Difficult", question: "For an ideal gas, the relation between molar specific heats Cp and Cv is:", options: ["Cp + Cv = R", "Cp - Cv = R", "Cp / Cv = R", "Cv - Cp = R"], answer: 1, explanation: "From the first law of thermodynamics, Cp − Cv = R." },
+      { subject: "Physics", topic: "Electrostatics", difficulty: "Moderate", question: "When a dielectric medium is placed between two point charges, the electrostatic force:", options: ["Increases", "Decreases", "Remains the same", "Becomes zero immediately"], answer: 1, explanation: "The relative permittivity (εr > 1) reduces the Coulomb force by a factor of εr." },
+      { subject: "Physics", topic: "Current Electricity", difficulty: "Easy", question: "According to Ohm's law, at constant temperature, current through a conductor is directly proportional to:", options: ["Resistance", "Potential difference", "Length", "Area"], answer: 1, explanation: "V = IR, so I ∝ V when resistance R is constant." },
+      { subject: "Physics", topic: "Electromagnetic Induction", difficulty: "Moderate", question: "Lenz's law is a direct consequence of the law of conservation of:", options: ["Charge", "Mass", "Energy", "Linear momentum"], answer: 2, explanation: "Induced current opposes the change in flux that produced it so energy cannot be created from nothing." },
+      { subject: "Physics", topic: "Nuclear Physics", difficulty: "Difficult", question: "The decay constant λ is related to the half-life (T₁/₂) by which equation?", options: ["λ = 0.693 × T₁/₂", "λ = 0.693 / T₁/₂", "λ = T₁/₂ / 0.693", "λ = 1 / T₁/₂"], answer: 1, explanation: "From N = N₀e^(-λt), setting N = N₀/2 yields λ = ln(2) / T₁/₂ ≈ 0.693 / T₁/₂." },
 
-      // --- ENGLISH ---
-      { subject: "English", topic: "Formal & Lexical Aspects of Language", difficulty: "Easy", question: "Choose the correct synonym for the word 'Meticulous':", options: ["Careless", "Thorough and careful", "Hasty", "Vague"], answer: 1, explanation: "'Meticulous' means showing great attention to detail; very careful and precise." },
-      { subject: "English", topic: "Writing Skills", difficulty: "Easy", question: "Identify the grammatically correct sentence (Subject-Verb Agreement):", options: ["Each of the students are present today.", "Each of the students is present today.", "Each of the students were present today.", "Each of the student is present today."], answer: 1, explanation: "'Each' is a singular indefinite pronoun and takes the singular verb 'is'." },
-      { subject: "English", topic: "Formal & Lexical Aspects of Language", difficulty: "Moderate", question: "She is fond _____ reading scientific journals in her spare time.", options: ["in", "on", "of", "with"], answer: 2, explanation: "The adjective 'fond' is always followed by the preposition 'of'." },
-      { subject: "English", topic: "Formal & Lexical Aspects of Language", difficulty: "Moderate", question: "Select the sentence that correctly uses the passive voice:", options: ["The doctor examined the patient.", "The patient was examined by the doctor.", "The patient is examine by the doctor.", "The doctor has been examine the patient."], answer: 1, explanation: "In simple past passive voice, the structure is: Object + was/were + past participle + by + agent." },
-      { subject: "English", topic: "Writing Skills", difficulty: "Difficult", question: "Identify the correct spelling:", options: ["Acommodation", "Accommodation", "Acomodation", "Accommodasion"], answer: 1, explanation: "'Accommodation' is spelled with double 'c' and double 'm'." },
-      { subject: "English", topic: "Reading & Thinking Skills", difficulty: "Moderate", question: "In the sentence 'The storm roared angrily across the valley,' the phrase 'roared angrily' is an example of:", options: ["Simile", "Personification", "Hyperbole", "Alliteration"], answer: 1, explanation: "Giving human qualities ('roared angrily') to a non-human thing (storm) is personification." },
-      { subject: "English", topic: "Formal & Lexical Aspects of Language", difficulty: "Easy", question: "He avoided _____ the mistake again during the final examination.", options: ["make", "to make", "making", "made"], answer: 2, explanation: "The verb 'avoid' is followed by a gerund (verb + -ing)." },
+      // ENGLISH (8)
+      { subject: "English", topic: "Formal & Lexical Aspects of Language", difficulty: "Easy", question: "Choose the sentence with correct subject-verb agreement:", options: ["Neither the doctor nor the nurses was present.", "Neither the doctor nor the nurses were present.", "Neither the doctors nor the nurse were present.", "Neither the doctor nor the nurses is present."], answer: 1, explanation: "With 'neither...nor', the verb agrees with the subject closer to it ('nurses' is plural → 'were')." },
+      { subject: "English", topic: "Formal & Lexical Aspects of Language", difficulty: "Moderate", question: "Identify the gerund phrase in the sentence: 'Swimming in cold water builds stamina.'", options: ["builds stamina", "in cold water", "Swimming in cold water", "cold water"], answer: 2, explanation: "A gerund phrase begins with an -ing verb acting as a noun (here, the subject)." },
+      { subject: "English", topic: "Formal & Lexical Aspects of Language", difficulty: "Moderate", question: "Choose the correct passive voice: 'The surgeon performed the operation successfully.'", options: ["The operation is performed successfully by the surgeon.", "The operation was performed successfully by the surgeon.", "The operation has been performed by the surgeon.", "The surgeon was performed by the operation."], answer: 1, explanation: "Simple past active ('performed') converts to 'was/were + past participle' ('was performed')." },
+      { subject: "English", topic: "Reading & Thinking Skills", difficulty: "Easy", question: "Select the best synonym for 'meticulous' based on context: 'The researcher kept meticulous notes.'", options: ["Careless", "Thorough and precise", "Hasty", "Vague"], answer: 1, explanation: "'Meticulous' means showing great attention to detail; very careful and precise." },
+      { subject: "English", topic: "Formal & Lexical Aspects of Language", difficulty: "Difficult", question: "Which sentence demonstrates correct indirect speech?", options: ["She said that she is tired today.", "She said that she was tired that day.", "She said that I was tired that day.", "She says that she was tired that day."], answer: 1, explanation: "Reporting verb 'said' shifts present tense to past ('was') and 'today' to 'that day'." },
+      { subject: "English", topic: "Writing Skills", difficulty: "Easy", question: "Identify the correctly spelled word:", options: ["Accomodate", "Accommodate", "Acommodate", "Accomodete"], answer: 1, explanation: "'Accommodate' has double 'c' and double 'm'." },
+      { subject: "English", topic: "Formal & Lexical Aspects of Language", difficulty: "Moderate", question: "Choose the appropriate preposition: 'The patient is allergic ___ penicillin.'", options: ["with", "from", "to", "for"], answer: 2, explanation: "The correct idiomatic collocation is 'allergic to'." },
+      { subject: "English", topic: "Writing Skills", difficulty: "Difficult", question: "Which transitional device best shows contrast between two ideas?", options: ["Furthermore", "Consequently", "Nevertheless", "Similarly"], answer: 2, explanation: "'Nevertheless' signals contrast, while the others indicate addition, result, or similarity." },
 
-      // --- LOGICAL REASONING ---
-      { subject: "Logical Reasoning", topic: "Letter & Symbol Series", difficulty: "Easy", question: "Find the next number in the series: 2, 6, 12, 20, 30, ?", options: ["38", "40", "42", "44"], answer: 2, explanation: "The differences increase by 2 each time: +4, +6, +8, +10, so next is 30 + 12 = 42." },
-      { subject: "Logical Reasoning", topic: "Letter & Symbol Series", difficulty: "Moderate", question: "Find the next term in the letter series: A, C, F, J, O, ?", options: ["T", "U", "V", "W"], answer: 1, explanation: "Letter positions increase by +2, +3, +4, +5, so next is +6: O (15) + 6 = 21 (U)." },
-      { subject: "Logical Reasoning", topic: "Deductions", difficulty: "Easy", question: "Statements: All doctors are educated. Ali is a doctor. Conclusion:", options: ["Ali is not educated.", "Ali is educated.", "Some educated people are not Ali.", "Cannot be determined."], answer: 1, explanation: "Since all doctors are educated and Ali belongs to the set of doctors, Ali must be educated." },
-      { subject: "Logical Reasoning", topic: "Critical Thinking", difficulty: "Moderate", question: "If it rains heavily, the streets flood. The streets are flooded today. Which statement must be true?", options: ["It definitely rained heavily today.", "It might have rained heavily, or there could be another cause (e.g., burst pipe).", "It did not rain.", "The city has no drainage."], answer: 1, explanation: "Affirming the consequent is a logical fallacy; flooding could have another cause besides heavy rain." },
-      { subject: "Logical Reasoning", topic: "Logical Problems", difficulty: "Difficult", question: "A clock shows 3:00. What is the exact angle between the hour hand and the minute hand?", options: ["60°", "75°", "90°", "120°"], answer: 2, explanation: "At 3:00, the minute hand is at 12 and the hour hand is at 3, separated by 3 × 30° = 90°." },
-      { subject: "Logical Reasoning", topic: "Course of Action", difficulty: "Moderate", question: "Statement: Dengue cases are rising rapidly in a city district. Which is the most logical immediate course of action?", options: ["Close all schools permanently.", "Launch an awareness & anti-mosquito fumigation drive in affected areas.", "Stop reporting new cases.", "Wait for winter without taking action."], answer: 1, explanation: "Targeted fumigation and public awareness directly address the vector and help control the outbreak." },
-      { subject: "Logical Reasoning", topic: "Cause & Effect", difficulty: "Easy", question: "I. Severe smog blanketed the city. II. Schools were closed for three days. What is the relationship?", options: ["I is the cause and II is its effect.", "II is the cause and I is its effect.", "Both are independent causes.", "Both are effects of unrelated events."], answer: 0, explanation: "Heavy smog poses health risks, which directly caused the authorities to close schools." }
-    ];
+      // LOGICAL REASONING (7)
+      { subject: "Logical Reasoning", topic: "Letter & Symbol Series", difficulty: "Easy", question: "Find the next number in the series: 3, 6, 12, 24, ___", options: ["36", "42", "48", "50"], answer: 2, explanation: "Each term is multiplied by 2 (geometric progression): 24 × 2 = 48." },
+      { subject: "Logical Reasoning", topic: "Letter & Symbol Series", difficulty: "Moderate", question: "Find the next letter in the sequence: A, C, F, J, O, ___", options: ["T", "U", "V", "W"], answer: 1, explanation: "The gaps increase sequentially: +2, +3, +4, +5, so next is O + 6 = U." },
+      { subject: "Logical Reasoning", topic: "Deductions", difficulty: "Moderate", question: "Statements: All doctors are educated. Some educated people are researchers. Conclusion: Which MUST be true?", options: ["All doctors are researchers.", "Some researchers are doctors.", "No doctor is a researcher.", "None of the above definitely follows."], answer: 3, explanation: "The sets 'doctors' and 'researchers' may or may not overlap inside 'educated people'." },
+      { subject: "Logical Reasoning", topic: "Cause & Effect", difficulty: "Easy", question: "Statement I: Heavy rainfall flooded the streets. Statement II: Traffic slowed across the city.", options: ["I is the cause and II is its effect.", "II is the cause and I is its effect.", "Both are independent causes.", "Both are effects of a common cause."], answer: 0, explanation: "Flooded streets caused by heavy rain directly result in slowed city traffic." },
+      { subject: "Logical Reasoning", topic: "Course of Action", difficulty: "Moderate", question: "Problem: Dengue cases increased sharply after monsoon. Best course of action:", options: ["Close all schools permanently.", "Launch anti-mosquito fogging and public awareness drives.", "Ignore the issue until winter.", "Ban all outdoor sports forever."], answer: 1, explanation: "Targeted prevention and awareness directly address the root cause practically." },
+      { subject: "Logical Reasoning", topic: "Logical Problems", difficulty: "Difficult", question: "Ali is older than Bilal. Usman is younger than Bilal. Who is the youngest?", options: ["Ali", "Bilal", "Usman", "Cannot be determined"], answer: 2, explanation: "Ordering from oldest to youngest: Ali > Bilal > Usman. So Usman is the youngest." },
+      { subject: "Logical Reasoning", topic: "Critical Thinking", difficulty: "Difficult", question: "Which statement is an example of a valid logical argument rather than a fallacy?", options: ["Everyone buys this phone, so it must be the best.", "If it rains, the ground gets wet. It rained. Therefore, the ground is wet.", "He is wrong because he is younger than me.", "I had bad luck today because a black cat crossed the road."], answer: 1, explanation: "Option B follows the valid deductive rule Modus Ponens (If P then Q; P; therefore Q)." }
+    ].map(q => Object.freeze({ ...q, options: Object.freeze([...q.options]) })));
 
     // =========================================================================
-    // 3. STATE MANAGEMENT
+    // 3. APP STATE
     // =========================================================================
-    const STORAGE_KEY_CUSTOM = "mdcat2025_custom_mcqs";
-    const STORAGE_KEY_HISTORY = "mdcat2025_test_history";
-
-    let allMcqs = [];
+    let isAdmin = false;
+    let customMcqs = loadCustomMcqs();
+    let allMcqs = [...BASE_MCQS, ...customMcqs];
     let currentQuiz = [];
     let currentIndex = 0;
-    let userAnswers = {}; // { index: selectedOptionIndex }
+    let userAnswers = {};
     let quizTitle = "Practice Test";
     let timerInterval = null;
     let elapsedSeconds = 0;
     let isReviewMode = false;
 
-    function loadAllMcqs() {
-      let custom = [];
+    function loadCustomMcqs() {
       try {
-        custom = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || "[]");
-        if (!Array.isArray(custom)) custom = [];
-      } catch (e) {
-        custom = [];
-      }
-      allMcqs = [...BASE_MCQS, ...custom];
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || "[]");
+        return Array.isArray(saved) ? saved : [];
+      } catch (e) { return []; }
+    }
+
+    function saveCustomMcqs() {
+      localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customMcqs));
+      allMcqs = [...BASE_MCQS, ...customMcqs];
+      renderDashboard();
+      updateAdminCounters();
     }
 
     function showToast(msg, icon = "✅") {
@@ -586,17 +646,195 @@
       setTimeout(() => toast.classList.add("hidden"), 3000);
     }
 
+    // Keyboard shortcut Ctrl+Shift+A for Admin Login
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toUpperCase() === "A") {
+        e.preventDefault();
+        openAdminAuth();
+      }
+    });
+
     // =========================================================================
-    // 4. DASHBOARD RENDERING
+    // 4. ADMIN AUTH & PANEL LOGIC
+    // =========================================================================
+    function openAdminAuth() {
+      if (isAdmin) {
+        openAdminPanel();
+        return;
+      }
+      document.getElementById("adminPasswordInput").value = "";
+      document.getElementById("adminLoginError").classList.add("hidden");
+      document.getElementById("adminLoginModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("adminPasswordInput").focus(), 100);
+    }
+
+    function closeAdminLogin() {
+      document.getElementById("adminLoginModal").classList.add("hidden");
+    }
+
+    function verifyAdminPassword() {
+      const input = document.getElementById("adminPasswordInput").value;
+      if (input === ADMIN_PASSWORD) {
+        isAdmin = true;
+        closeAdminLogin();
+        document.getElementById("adminBanner").classList.remove("hidden");
+        showToast("Admin Mode Unlocked", "🔓");
+        openAdminPanel();
+      } else {
+        document.getElementById("adminLoginError").classList.remove("hidden");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById("adminBanner").classList.add("hidden");
+      closeAdminPanel();
+      showToast("Logged out of Admin Mode", "🔒");
+    }
+
+    function openAdminPanel() {
+      if (!isAdmin) return;
+      updateAdminTopicDropdown();
+      updateAdminCounters();
+      renderCustomMcqsList();
+      document.getElementById("adminPanelModal").classList.remove("hidden");
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("adminPanelModal").classList.add("hidden");
+    }
+
+    function switchAdminTab(tab) {
+      ["single", "bulk", "manage"].forEach(t => {
+        document.getElementById("adminTab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1));
+        if (t === tab) {
+          btn.className = "px-4 py-2 text-xs font-bold rounded-t-lg bg-white text-sky-700 border border-b-0 border-slate-200";
+        } else {
+          btn.className = "px-4 py-2 text-xs font-bold rounded-t-lg text-slate-600 hover:text-slate-900";
+        }
+      });
+      if (tab === "manage") renderCustomMcqsList();
+    }
+
+    function updateAdminTopicDropdown() {
+      const subj = document.getElementById("addSubject").value;
+      const sel = document.getElementById("addTopic");
+      sel.innerHTML = "";
+      (SUBJECT_CONFIG[subj]?.topics || []).forEach(t => {
+        const o = document.createElement("option");
+        o.value = t;
+        o.textContent = t;
+        sel.appendChild(o);
+      });
+    }
+
+    function updateAdminCounters() {
+      document.getElementById("adminTotalCount").textContent = allMcqs.length;
+      document.getElementById("adminCustomCount").textContent = customMcqs.length;
+    }
+
+    function addSingleMcq() {
+      if (!isAdmin) return;
+      const qText = document.getElementById("addQuestion").value.trim();
+      const opts = [0,1,2,3].map(i => document.getElementById("addOpt" + i).value.trim());
+      if (!qText || opts.some(o => !o)) {
+        showToast("Please fill question and all 4 options.", "⚠️");
+        return;
+      }
+      customMcqs.push({
+        subject: document.getElementById("addSubject").value,
+        topic: document.getElementById("addTopic").value,
+        difficulty: document.getElementById("addDifficulty").value,
+        question: qText,
+        options: opts,
+        answer: parseInt(document.getElementById("addAnswer").value, 10),
+        explanation: document.getElementById("addExplanation").value.trim() || "Added by Admin."
+      });
+      saveCustomMcqs();
+      document.getElementById("addQuestion").value = "";
+      [0,1,2,3].forEach(i => document.getElementById("addOpt" + i).value = "");
+      document.getElementById("addExplanation").value = "";
+      showToast("MCQ added successfully!", "✅");
+    }
+
+    function importBulkJson() {
+      if (!isAdmin) return;
+      try {
+        const parsed = JSON.parse(document.getElementById("bulkJsonInput").value.trim());
+        if (!Array.isArray(parsed)) throw new Error("JSON must be an array.");
+        let added = 0;
+        parsed.forEach(item => {
+          if (item.subject && item.question && Array.isArray(item.options) && item.options.length === 4 && typeof item.answer === "number") {
+            customMcqs.push({
+              subject: item.subject,
+              topic: item.topic || "General",
+              difficulty: item.difficulty || "Moderate",
+              question: item.question,
+              options: item.options,
+              answer: item.answer,
+              explanation: item.explanation || ""
+            });
+            added++;
+          }
+        });
+        saveCustomMcqs();
+        document.getElementById("bulkJsonInput").value = "";
+        showToast(`Imported ${added} MCQs successfully!`, "✅");
+      } catch (e) {
+        showToast("Invalid JSON format. Please check and try again.", "❌");
+      }
+    }
+
+    function renderCustomMcqsList() {
+      const container = document.getElementById("customMcqsList");
+      if (customMcqs.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">No custom MCQs added yet.</p>`;
+        return;
+      }
+      container.innerHTML = customMcqs.map((q, idx) => `
+        <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 flex items-start justify-between gap-2 text-xs">
+          <div>
+            <span class="font-bold text-sky-700">${q.subject}</span> • ${q.topic} • <span class="font-semibold">${q.difficulty}</span>
+            <p class="text-slate-800 font-medium mt-0.5">${q.question}</p>
+          </div>
+          <button onclick="deleteCustomMcq(${idx})" class="text-rose-600 hover:underline font-bold shrink-0">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function deleteCustomMcq(idx) {
+      if (!isAdmin) return;
+      customMcqs.splice(idx, 1);
+      saveCustomMcqs();
+      renderCustomMcqsList();
+      showToast("Custom MCQ deleted", "🗑️");
+    }
+
+    function clearCustomMcqs() {
+      if (!isAdmin) return;
+      customMcqs = [];
+      saveCustomMcqs();
+      renderCustomMcqsList();
+      showToast("All custom MCQs removed", "🗑️");
+    }
+
+    function exportBankJson() {
+      if (!isAdmin) return;
+      const blob = new Blob([JSON.stringify(allMcqs, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mdcat_2025_question_bank.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded question bank JSON", "⬇");
+    }
+
+    // =========================================================================
+    // 5. DASHBOARD RENDERING
     // =========================================================================
     function renderDashboard() {
-      loadAllMcqs();
-
-      const totalLoaded = allMcqs.length;
-      document.getElementById("totalLoadedBadge").textContent = totalLoaded.toLocaleString();
-      const pct = Math.min(100, Math.max(4, Math.round((totalLoaded / 1250) * 100)));
-      document.getElementById("overallQuotaBar").style.width = `${pct}%`;
-
       const grid = document.getElementById("subjectCardsGrid");
       grid.innerHTML = "";
 
@@ -616,14 +854,14 @@
         card.innerHTML = `
           <div class="flex items-start justify-between w-full">
             <span class="text-2xl">${cfg.icon}</span>
-            <span class="px-2 py-0.5 rounded-full bg-white/80 text-[11px] font-bold">Target: ${cfg.target}</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/80 text-[11px] font-bold">${count} MCQs</span>
           </div>
           <div>
             <h4 class="font-bold text-base text-slate-900">${subject}</h4>
             <p class="text-[11px] opacity-80 font-medium">${cfg.weight}</p>
           </div>
           <div class="w-full pt-2 border-t border-black/5 flex items-center justify-between text-xs font-bold">
-            <span>${count} Ready</span>
+            <span>Syllabus Aligned</span>
             <span>Practice →</span>
           </div>
         `;
@@ -638,7 +876,6 @@
       const subj = document.getElementById("filterSubject").value;
       const topicSelect = document.getElementById("filterTopic");
       topicSelect.innerHTML = `<option value="ALL">All Units / Topics</option>`;
-
       if (subj !== "ALL" && SUBJECT_CONFIG[subj]) {
         SUBJECT_CONFIG[subj].topics.forEach(t => {
           const opt = document.createElement("option");
@@ -652,9 +889,7 @@
     function renderHistory() {
       const container = document.getElementById("historyContainer");
       let history = [];
-      try {
-        history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || "[]");
-      } catch (e) { history = []; }
+      try { history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || "[]"); } catch (e) {}
 
       if (history.length === 0) {
         container.innerHTML = `<p class="text-sm text-slate-500">No tests completed yet. Start a test to track your progress!</p>`;
@@ -698,10 +933,10 @@
     }
 
     // =========================================================================
-    // 5. QUIZ LAUNCH & NAVIGATION
+    // 6. QUIZ ENGINE
     // =========================================================================
     function startQuizFromDashboard(subject) {
-      let filtered = subject === "ALL" ? [...allMcqs] : allMcqs.filter(q => q.subject === subject);
+      const filtered = subject === "ALL" ? [...allMcqs] : allMcqs.filter(q => q.subject === subject);
       if (filtered.length === 0) {
         showToast("No MCQs available for this subject yet.", "⚠️");
         return;
@@ -715,7 +950,7 @@
       const topic = document.getElementById("filterTopic").value;
       const diff = document.getElementById("filterDifficulty").value;
 
-      let filtered = allMcqs.filter(q => {
+      const filtered = allMcqs.filter(q => {
         if (subj !== "ALL" && q.subject !== subj) return false;
         if (topic !== "ALL" && q.topic !== topic) return false;
         if (diff !== "ALL" && q.difficulty !== diff) return false;
@@ -890,7 +1125,7 @@
     }
 
     // =========================================================================
-    // 6. SUBMIT & RESULTS DASHBOARD
+    // 7. SUBMIT & RESULTS DASHBOARD
     // =========================================================================
     function submitQuiz() {
       clearInterval(timerInterval);
@@ -936,7 +1171,6 @@
         badge.textContent = "Keep Practicing • Below 50% Passing Threshold";
       }
 
-      // Subject Breakdown bars
       const breakdown = document.getElementById("subjectBreakdownContainer");
       breakdown.innerHTML = "";
       Object.entries(subjectStats).forEach(([subj, st]) => {
@@ -954,7 +1188,6 @@
         breakdown.appendChild(row);
       });
 
-      // Detailed Review List
       const letters = ["A", "B", "C", "D"];
       const reviewList = document.getElementById("detailedReviewList");
       reviewList.innerHTML = currentQuiz.map((q, idx) => {
@@ -984,7 +1217,6 @@
         `;
       }).join("");
 
-      // Save to history
       let history = [];
       try { history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || "[]"); } catch (e) {}
       history.unshift({
@@ -1024,53 +1256,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // =========================================================================
-    // 7. IMPORT / EXPAND MCQs (JSON)
-    // =========================================================================
-    function openImportModal() {
-      document.getElementById("importModal").classList.remove("hidden");
-    }
-
-    function closeImportModal() {
-      document.getElementById("importModal").classList.add("hidden");
-    }
-
-    function importMcqsFromJson() {
-      const raw = document.getElementById("importJsonInput").value.trim();
-      if (!raw) {
-        showToast("Please paste a valid JSON array of MCQs.", "⚠️");
-        return;
-      }
-      try {
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) throw new Error("JSON must be an array.");
-        const valid = parsed.filter(item =>
-          item && item.subject && item.question && Array.isArray(item.options) && item.options.length === 4 && typeof item.answer === "number"
-        );
-        if (valid.length === 0) {
-          showToast("No valid MCQs found. Check the format example.", "⚠️");
-          return;
-        }
-        let existing = [];
-        try { existing = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || "[]"); } catch (e) {}
-        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify([...existing, ...valid]));
-        document.getElementById("importJsonInput").value = "";
-        closeImportModal();
-        renderDashboard();
-        showToast(`Successfully imported ${valid.length} MCQs!`, "🎉");
-      } catch (err) {
-        showToast("Invalid JSON format. Please double-check syntax.", "❌");
-      }
-    }
-
-    function resetCustomMcqs() {
-      localStorage.removeItem(STORAGE_KEY_CUSTOM);
-      closeImportModal();
-      renderDashboard();
-      showToast("Imported MCQs removed. Base bank restored.", "🔄");
-    }
-
-    // Initialize on load
     window.addEventListener("DOMContentLoaded", renderDashboard);
   </script>
 </body>
