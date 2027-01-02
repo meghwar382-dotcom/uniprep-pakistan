@@ -57,7 +57,7 @@ for(const [subject,quota] of Object.entries(quotas)){
   // deterministic shuffle to vary option positions
   for(let k=opts.length-1;k>0;k--){let j=(i*7+cycle*3+k*11)%(k+1);[opts[k],opts[j]]=[opts[j],opts[k]]}
   const difficulty= i%20<3?'Easy':(i%20<17?'Moderate':'Difficult');
-  bank.push({subject,topic,level:difficulty,q:styles[(i+cycle)%styles.length],opts,correct:opts.indexOf(answer),explain:statement});
+  bank.push({subject,topic,level:difficulty,q:styles[(i+cycle)%styles.length]+' '+statement,opts,correct:opts.indexOf(answer),explain:statement});
  }
 }
 let items=bank, index=0, score=0, answers={};
@@ -66,5 +66,5 @@ function topics(){const sub=$('subject').value;let ts=[...new Set(bank.filter(x=
 function apply(){let sub=$('subject').value,top=$('topic').value,lvl=$('level').value,mode=$('mode').value;items=bank.filter(x=>(sub==='all'||x.subject===sub)&&(top==='all'||x.topic===top)&&(lvl==='all'||x.level===lvl));if(mode!=='all')items=items.slice(0,+mode);index=0;score=0;answers={};render()}
 function render(){if(!items.length){$('q').textContent='No questions match these filters.';$('opts').innerHTML='';return}let x=items[index];$('position').textContent=`Question ${index+1} of ${items.length} · ${x.subject} · ${x.topic} · ${x.level}`;$('q').textContent=x.q;$('opts').innerHTML=x.opts.map((o,j)=>`<button class="option ${answers[index]===j?(j===x.correct?'correct':'wrong'):''}" data-i="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('');document.querySelectorAll('.option').forEach(b=>b.onclick=()=>choose(+b.dataset.i));$('explain').classList.toggle('hide',answers[index]===undefined);$('explain').innerHTML=`<b>${answers[index]===x.correct?'Correct!':'Explanation'}</b><br>${x.explain}<br><b>Correct answer:</b> ${x.opts[x.correct]}`;$('shown').textContent=`${Object.keys(answers).length} attempted`;$('score').textContent=`Score: ${score}`;$('bar').style.width=(100*(index+1)/items.length)+'%';$('summary').textContent=`Attempted ${Object.keys(answers).length} of ${items.length}; correct ${score}.`}
 function choose(j){if(answers[index]!==undefined)return;answers[index]=j;if(j===items[index].correct)score++;render()}
-$('subject').onchange=topics;$('start').onclick=apply;$('restart').onclick=()=>{index=0;score=0;answers={};render()};$('prev').onclick=()=>{index=Math.max(0,index-1);render()};$('next').onclick=()=>{index=Math.min(items.length-1,index+1);render()};topics();apply();
+$('subject').onchange=topics;$('start').onclick=apply;$('restart').onclick=()=>{index=0;score=0;answers={};render()};$('prev').onclick=()=>{index=Math.max(0,index-1);render()};$('next').onclick=()=>{index=Math.min(items.length-1,index+1);render()};try{topics();apply()}catch(err){$('q').textContent='Question loading error: '+err.message;$('opts').innerHTML='';console.error(err)}
 </script></body></html>
