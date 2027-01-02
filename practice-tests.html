@@ -4,372 +4,499 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MDCAT 2025 Master — Practice Portal</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              800: '#0f2942',
-              900: '#0a1c2e',
-              950: '#061320',
-            },
-            tealmed: {
-              500: '#0d9488',
-              600: '#0f766e',
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
-    }
-    .gradient-header {
-      background: linear-gradient(135deg, #061320 0%, #0f2942 55%, #0f766e 100%);
-    }
-    .option-btn {
-      transition: all 0.18s ease;
-    }
-    .option-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      border-color: #0d9488;
-      background-color: #f0fdfa;
-    }
-    /* Custom scrollbar for palette */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .correct-opt { background-color: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; font-weight: 600; }
+    .wrong-opt { background-color: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; font-weight: 600; }
+    .palette-active { ring: 2px solid #0f172a; border-color: #0f172a !important; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- HIDDEN ADMIN BANNER (ONLY VISIBLE AFTER PASSWORD LOGIN) -->
-  <div id="adminBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-sm font-semibold shadow-md sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-900 animate-pulse"></span>
-        <span>Admin Mode Active</span>
-        <span id="adminCountBadge" class="bg-slate-950/15 px-2 py-0.5 rounded-full text-xs"></span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openAddSingleModal()" class="bg-slate-900 text-white hover:bg-slate-800 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
-          + Add Single MCQ
-        </button>
-        <button onclick="openBulkImportModal()" class="bg-emerald-700 text-white hover:bg-emerald-800 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
-          Bulk Import (JSON)
-        </button>
-        <button onclick="openManageModal()" class="bg-white/90 text-slate-900 hover:bg-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">
-          Manage Custom MCQs
-        </button>
-        <button onclick="downloadFullBank()" class="bg-teal-800 text-white hover:bg-teal-900 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
-          Download Full Bank
-        </button>
-        <button onclick="adminLogout()" class="bg-red-600 text-white hover:bg-red-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
-          Logout
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- HEADER (CLEAN STUDENT VIEW) -->
-  <header class="gradient-header text-white shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3 flex-wrap">
       <div class="flex items-center gap-3 cursor-pointer" onclick="showDashboard()">
-        <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-          </svg>
-        </div>
+        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-xl">🎓</div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">MDCAT 2025 Master</h1>
-          <p class="text-xs text-teal-100/90 font-medium">PM&amp;DC Uniform Curriculum • Practice Portal</p>
+          <h1 class="text-lg md:text-xl font-bold leading-tight">MDCAT 2025 Master</h1>
+          <p class="text-xs text-teal-100">PM&DC Uniform Curriculum • Practice Portal</p>
         </div>
       </div>
-
-      <button onclick="showDashboard()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition shrink-0">
-        Dashboard
-      </button>
+      <div class="flex items-center gap-2">
+        <span id="adminBadge" class="hidden bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full">Admin Mode Active</span>
+        <button id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">Logout</button>
+        <button onclick="showDashboard()" class="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow">Dashboard</button>
+      </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <!-- Main Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
 
-    <!-- DASHBOARD VIEW -->
-    <section id="dashboardView" class="space-y-6">
-      <!-- Hero Card -->
-      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
-        <div class="max-w-3xl">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
-            Prepare Smartly for PM&amp;DC MDCAT 2025
-          </h2>
-          <p class="mt-2.5 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Practice syllabus-aligned MCQs across <strong>Biology, Chemistry, Physics, English, and Logical Reasoning</strong> with instant Green/Red feedback, clear explanations, and Easy/Moderate/Difficult levels.
-          </p>
-
-          <!-- Official Exam Info Badges -->
-          <div class="mt-5 flex flex-wrap gap-2.5 text-xs sm:text-sm font-semibold">
-            <span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3.5 py-1.5 rounded-full border border-slate-200">
-              <span>&#9201;</span> Exam Duration: 3 Hours
-            </span>
-            <span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3.5 py-1.5 rounded-full border border-slate-200">
-              <span>&#128221;</span> Official Test: 180 MCQs
-            </span>
-            <span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3.5 py-1.5 rounded-full border border-slate-200">
-              <span>&#127919;</span> Medical Pass: 55% &bull; Dental: 50%
-            </span>
-            <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3.5 py-1.5 rounded-full border border-emerald-200">
-              No Negative Marking
-            </span>
-          </div>
-
-          <div class="mt-6 flex flex-wrap gap-3">
-            <button onclick="startPractice('All')" class="bg-navy-800 hover:bg-navy-900 text-white px-6 py-3 rounded-2xl text-sm sm:text-base font-bold shadow-md transition inline-flex items-center gap-2">
-              <span>&#128640;</span> Start Full Practice Test
-            </button>
-          </div>
+    <!-- Admin Panel (Hidden by Default) -->
+    <section id="adminPanel" class="hidden mb-6 bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">🔐 Admin Question Bank Manager</h2>
+          <p class="text-xs text-slate-600">Total Loaded MCQs: <strong id="adminTotalCount">0</strong> (Built-in + Custom)</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button onclick="downloadFullBank()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-2 rounded-lg">Download Full Bank (JSON)</button>
+          <button onclick="clearCustomBank()" class="bg-red-100 hover:bg-red-200 text-red-700 text-xs font-semibold px-3 py-2 rounded-lg">Clear Custom MCQs</button>
         </div>
       </div>
-
-      <!-- Subject Sections Grid -->
-      <div>
-        <h3 class="text-lg font-bold text-navy-900 mb-3">Choose a Subject Section</h3>
-        <div id="subjectCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          <!-- Populated dynamically by JS -->
-        </div>
+      <label class="block text-xs font-semibold text-slate-700 mb-1">Bulk Import MCQs (Paste JSON Array):</label>
+      <textarea id="jsonImportInput" rows="5" class="w-full rounded-xl border border-amber-300 p-3 text-xs font-mono bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder='[ { "subject": "Biology", "unit": "1- ACELLULAR LIFE", "difficulty": "Easy", "question": "...", "options": ["A","B","C","D"], "answer": 0, "explanation": "..." } ]'></textarea>
+      <div class="mt-3 flex items-center gap-3">
+        <button onclick="importJsonBatch()" class="bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold px-5 py-2 rounded-lg shadow">Import Batch</button>
+        <span id="importStatus" class="text-xs font-medium"></span>
       </div>
     </section>
 
-    <!-- QUIZ / PRACTICE VIEW -->
-    <section id="quizView" class="hidden space-y-5">
-      <!-- Top Filter Bar -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2.5 flex-1">
-          <!-- Subject Filter -->
-          <select id="filterSubject" onchange="onFilterSubjectChange()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
-            <option value="All">All Subjects</option>
-          </select>
-
-          <!-- Unit/Topic Filter -->
-          <select id="filterUnit" onchange="applyFiltersAndStart()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none max-w-xs">
-            <option value="All">All Syllabus Units</option>
-          </select>
-
-          <!-- Difficulty Filter -->
-          <select id="filterDifficulty" onchange="applyFiltersAndStart()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm font-medium rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
-            <option value="All">All Levels</option>
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardView">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-6">
+        <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">Welcome to MDCAT 2025 Practice Portal</h2>
+        <p class="text-sm text-slate-600 mb-4">Practice syllabus-aligned MCQs across Biology, Chemistry, Physics, English, and Logical Reasoning with instant Green/Red feedback, clear explanations, and Easy / Moderate / Difficult levels.</p>
+        <div class="flex flex-wrap gap-2 text-xs font-medium mb-5">
+          <span class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full">⏱ Exam Duration: 3 Hours</span>
+          <span class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full">📝 Official Test: 180 MCQs</span>
+          <span class="bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full">🎯 Medical Pass: 55% • Dental: 50%</span>
+          <span class="bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full">No Negative Marking</span>
+        </div>
+        <div class="flex flex-wrap gap-3 items-center">
+          <select id="dashDifficulty" class="border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="All">All Difficulty Levels</option>
             <option value="Easy">Easy</option>
             <option value="Moderate">Moderate</option>
             <option value="Difficult">Difficult</option>
           </select>
-        </div>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <span id="quizProgressBadge" class="text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1.5 rounded-xl">
-            Q 1 / 1
-          </span>
-          <button onclick="submitTest()" class="bg-navy-900 hover:bg-navy-800 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
-            Submit Test
-          </button>
+          <button onclick="startQuiz('All')" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 rounded-xl shadow transition">🚀 Start Full Practice Test</button>
         </div>
       </div>
 
-      <!-- Quiz Main Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Question Card -->
-        <div class="lg:col-span-8 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 flex flex-col justify-between min-h-[420px]">
-          <div>
-            <!-- Metadata Tags -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="qSubjectTag" class="text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-lg bg-navy-800 text-white">Subject</span>
-                <span id="qUnitTag" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">Unit</span>
-              </div>
-              <span id="qDifficultyTag" class="text-xs font-bold px-2.5 py-1 rounded-full">Difficulty</span>
-            </div>
+      <!-- Subject Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="subjectGrid"></div>
+    </section>
 
-            <!-- Question Text -->
-            <h3 id="qText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5">
-              Question text will load here...
-            </h3>
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <span id="quizSubjectLabel" class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md">Subject</span>
+          <span id="quizDiffLabel" class="ml-2 text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Easy</span>
+        </div>
+        <div class="flex items-center gap-3 text-sm font-semibold">
+          <span class="text-slate-600">Question <span id="qCounter">1 / 10</span></span>
+          <button onclick="submitQuiz()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-lg">Submit Test</button>
+        </div>
+      </div>
 
-            <!-- Options Container -->
-            <div id="optionsContainer" class="space-y-3">
-              <!-- Populated by JS -->
-            </div>
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
+        <!-- Question Area -->
+        <div class="lg:col-span-3 bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm">
+          <p id="qUnitText" class="text-xs font-semibold text-slate-500 mb-2"></p>
+          <h3 id="qText" class="text-base md:text-lg font-bold text-slate-900 mb-5 leading-relaxed"></h3>
 
-            <!-- Explanation Box -->
-            <div id="explanationBox" class="hidden mt-5 p-4 rounded-2xl border text-sm leading-relaxed">
-              <div class="font-bold mb-1 flex items-center gap-1.5" id="explanationTitle"></div>
-              <p id="explanationText" class="text-slate-700"></p>
-            </div>
+          <div id="optionsContainer" class="space-y-3 mb-5"></div>
+
+          <!-- Explanation Box -->
+          <div id="explanationBox" class="hidden rounded-xl p-4 border text-sm mb-5">
+            <p id="feedbackHeading" class="font-bold mb-1"></p>
+            <p id="explanationText" class="text-slate-700 leading-relaxed"></p>
           </div>
 
-          <!-- Navigation Buttons -->
-          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-            <button id="prevBtn" onclick="navigateQuestion(-1)" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
-              &larr; Previous
-            </button>
-            <button id="nextBtn" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-tealmed-500 hover:bg-tealmed-600 text-white font-semibold text-sm shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
-              Next &rarr;
-            </button>
+          <!-- Navigation -->
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+            <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 disabled:opacity-40">← Previous</button>
+            <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow">Next →</button>
           </div>
         </div>
 
         <!-- Question Palette -->
-        <div class="lg:col-span-4 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 flex flex-col">
-          <h4 class="text-sm font-bold text-navy-900 mb-3">Question Palette</h4>
-          <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600 mb-4">
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Correct</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500"></span> Wrong</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-200 border border-slate-300"></span> Unanswered</span>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm h-fit">
+          <h4 class="text-sm font-bold text-slate-800 mb-2">Question Palette</h4>
+          <div class="flex flex-wrap gap-2 text-[11px] text-slate-600 mb-3">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>Correct</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>Wrong</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span>Unanswered</span>
           </div>
-
-          <div id="questionPalette" class="grid grid-cols-5 gap-2 max-h-80 overflow-y-auto custom-scroll pr-1 mb-5">
-            <!-- Palette buttons rendered by JS -->
-          </div>
-
-          <button onclick="submitTest()" class="mt-auto w-full bg-navy-900 hover:bg-navy-800 text-white py-3 rounded-2xl font-bold text-sm shadow-md transition">
-            Finish &amp; View Final Result
-          </button>
+          <div id="paletteGrid" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+          <button onclick="submitQuiz()" class="w-full mt-4 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold py-2.5 rounded-xl">Finish & View Final Result</button>
         </div>
-      </div>
-
-      <!-- Empty State (if filter returns 0 questions) -->
-      <div id="emptyQuizState" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center">
-        <p class="text-lg font-bold text-slate-800 mb-2">No MCQs found for this filter combination.</p>
-        <p class="text-sm text-slate-500 mb-5">Try selecting "All Syllabus Units" or "All Levels" to view available questions.</p>
-        <button onclick="resetFilters()" class="bg-tealmed-500 hover:bg-tealmed-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">
-          Reset Filters
-        </button>
       </div>
     </section>
 
-    <!-- RESULTS DASHBOARD VIEW -->
-    <section id="resultsView" class="hidden space-y-6">
-      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-6">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Final Test Result</h2>
-            <p class="text-sm text-slate-500 mt-1">PM&amp;DC MDCAT-2025 Passing Criteria: 55% (Medical) &bull; 50% (Dental)</p>
-          </div>
-          <div id="passStatusBadge" class="inline-flex items-center justify-center px-5 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base"></div>
-        </div>
+    <!-- RESULT VIEW -->
+    <section id="resultView" class="hidden">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm max-w-3xl mx-auto text-center">
+        <div id="resultIcon" class="text-5xl mb-2">🎉</div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-1">Test Result Summary</h2>
+        <p id="passStatus" class="text-sm font-semibold mb-6"></p>
 
-        <!-- Score Summary Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6">
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
-            <div class="text-xs font-semibold text-slate-500 uppercase">Percentage</div>
-            <div id="resPercentage" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">0%</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <p class="text-xs text-slate-500">Total MCQs</p>
+            <p id="resTotal" class="text-2xl font-bold text-slate-900">0</p>
           </div>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
-            <div class="text-xs font-semibold text-emerald-700 uppercase">Correct</div>
-            <div id="resCorrect" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</div>
+          <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-200">
+            <p class="text-xs text-emerald-700">Correct</p>
+            <p id="resCorrect" class="text-2xl font-bold text-emerald-700">0</p>
           </div>
-          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center">
-            <div class="text-xs font-semibold text-rose-700 uppercase">Wrong</div>
-            <div id="resWrong" class="text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1">0</div>
+          <div class="bg-red-50 rounded-xl p-4 border border-red-200">
+            <p class="text-xs text-red-700">Wrong</p>
+            <p id="resWrong" class="text-2xl font-bold text-red-700">0</p>
           </div>
-          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center">
-            <div class="text-xs font-semibold text-slate-600 uppercase">Unattempted</div>
-            <div id="resUnattempted" class="text-2xl sm:text-3xl font-extrabold text-slate-700 mt-1">0</div>
+          <div class="bg-blue-50 rounded-xl p-4 border border-blue-200">
+            <p class="text-xs text-blue-700">Percentage</p>
+            <p id="resPercent" class="text-2xl font-bold text-blue-700">0%</p>
           </div>
         </div>
 
-        <!-- Subject Breakdown -->
-        <div class="mt-8">
-          <h3 class="text-base font-bold text-navy-900 mb-3">Subject-Wise Performance Breakdown</h3>
-          <div id="subjectBreakdown" class="space-y-3"></div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="showDashboard()" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 rounded-xl shadow">Back to Dashboard</button>
+          <button onclick="retakeQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-6 py-2.5 rounded-xl">Retake Same Test</button>
         </div>
-
-        <div class="mt-7 flex flex-wrap gap-3">
-          <button onclick="showDashboard()" class="bg-navy-800 hover:bg-navy-900 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition">
-            Back to Dashboard
-          </button>
-          <button onclick="retakeCurrentQuiz()" class="bg-tealmed-500 hover:bg-tealmed-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition">
-            Retake This Test
-          </button>
-        </div>
-      </div>
-
-      <!-- Detailed Review -->
-      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
-        <h3 class="text-lg font-bold text-navy-900 mb-4">Detailed Answer Review</h3>
-        <div id="detailedReviewList" class="space-y-4"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER (CLEAN STUDENT VIEW — NO ADMIN LINK) -->
-  <footer class="mt-auto py-5 px-4 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">
-    <div class="max-w-7xl mx-auto flex items-center justify-center">
-      <p>MDCAT 2025 Master &bull; Aligned with <strong>PM&amp;DC Uniform Curriculum MDCAT-2025</strong></p>
-    </div>
-  </footer>
-
-  <!-- TOAST NOTIFICATION (Replaces alert) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden bg-navy-900 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-white/10 transition-all"></div>
-
-  <!-- ADMIN PASSWORD MODAL -->
-  <div id="adminAuthModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[80] hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 border border-slate-200">
-      <h3 class="text-lg font-extrabold text-navy-900">Admin Verification</h3>
-      <p class="text-xs text-slate-500 mt-1 mb-4">Enter your password to unlock the Admin Panel.</p>
-      <input id="adminPasswordInput" type="password" placeholder="Enter Admin Password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none mb-3" />
-      <p id="adminAuthError" class="text-xs text-rose-600 font-semibold hidden mb-3">Incorrect password. Please try again.</p>
-      <div class="flex gap-2 justify-end">
-        <button onclick="closeModal('adminAuthModal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
-        <button onclick="verifyAdminPassword()" class="px-5 py-2 rounded-xl text-sm font-bold bg-navy-900 text-white hover:bg-navy-800">Unlock</button>
+  <!-- Admin Login Modal (Hidden) -->
+  <div id="adminModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+      <h3 class="text-lg font-bold text-slate-900 mb-1">Admin Access</h3>
+      <p class="text-xs text-slate-500 mb-4">Enter admin password to manage MCQs.</p>
+      <input id="adminPassInput" type="password" placeholder="Enter Password" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+      <p id="adminError" class="hidden text-xs text-red-600 mb-2">Incorrect password!</p>
+      <div class="flex justify-end gap-2 mt-3">
+        <button onclick="closeAdminModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+        <button onclick="verifyAdmin()" class="px-5 py-2 text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white rounded-lg">Login</button>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN: ADD SINGLE MCQ MODAL -->
-  <div id="addSingleModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[80] hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full p-6 border border-slate-200 max-h-[90vh] overflow-y-auto custom-scroll">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-extrabold text-navy-900">+ Add Single MCQ</h3>
-        <button onclick="closeModal('addSingleModal')" class="text-slate-400 hover:text-slate-700 font-bold text-xl">&times;</button>
-      </div>
-      <form id="addSingleForm" onsubmit="saveSingleMcq(event)" class="space-y-3 text-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+  <!-- Footer (Clean Student View — No Admin Link) -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+      MDCAT 2025 Master • Aligned with <strong>PM&DC Uniform Curriculum MDCAT-2025</strong>
+    </div>
+  </footer>
+
+  <script>
+    const ADMIN_PASSWORD = "MDCAT2025Admin"; // Change password here anytime
+    const STORAGE_KEY = "mdcat_2025_custom_mcqs_v1";
+
+    const SUBJECTS = [
+      { id: "Biology", icon: "🧬", color: "emerald", desc: "Acellular Life, Biological Molecules, Cell Structure, Enzymes, Genetics, Homeostasis & more." },
+      { id: "Chemistry", icon: "⚗️", color: "blue", desc: "Stoichiometry, Atomic Structure, Gases, Equilibrium, Kinetics, Thermodynamics & Organic Chemistry." },
+      { id: "Physics", icon: "⚡", color: "indigo", desc: "Vectors, Force & Motion, Work & Energy, Waves, Electrostatics, Current Electricity & Nuclear Physics." },
+      { id: "English", icon: "📖", color: "amber", desc: "Reading Comprehension, Grammar, Vocabulary, Sentence Correction & Subject-Verb Agreement." },
+      { id: "Logical Reasoning", icon: "🧠", color: "purple", desc: "Critical Thinking, Letter & Symbol Series, Deductions, Course of Action & Cause and Effect." }
+    ];
+
+    const BASE_MCQS = [
+      // BIOLOGY
+      { subject: "Biology", unit: "1- ACELLULAR LIFE", difficulty: "Easy", question: "Which structural component is found in ALL viruses?", options: ["Envelope", "Capsid", "Cell membrane", "Peptidoglycan"], answer: 1, explanation: "All viruses have a nucleic acid core surrounded by a protein coat called a capsid." },
+      { subject: "Biology", unit: "1- ACELLULAR LIFE", difficulty: "Moderate", question: "Which enzyme allows HIV to synthesize viral DNA from its RNA genome?", options: ["RNA polymerase", "DNA helicase", "Reverse transcriptase", "DNA ligase"], answer: 2, explanation: "Reverse transcriptase converts viral RNA into complementary DNA (cDNA) inside the host cell." },
+      { subject: "Biology", unit: "3- BIOLOGICAL MOLECULES", difficulty: "Easy", question: "Which bond links two monosaccharides to form a disaccharide?", options: ["Peptide bond", "Glycosidic bond", "Ester bond", "Phosphodiester bond"], answer: 1, explanation: "A glycosidic bond forms between two monosaccharides via condensation (dehydration synthesis)." },
+      { subject: "Biology", unit: "3- BIOLOGICAL MOLECULES", difficulty: "Easy", question: "Which nitrogenous base is present in RNA but NOT in DNA?", options: ["Adenine", "Guanine", "Cytosine", "Uracil"], answer: 3, explanation: "RNA uses Uracil (U) instead of Thymine (T)." },
+      { subject: "Biology", unit: "4- CELL STRUCTURE & FUNCTION", difficulty: "Moderate", question: "Which organelle modifies, sorts, and packages proteins into vesicles for secretion?", options: ["Mitochondria", "Golgi apparatus", "Nucleus", "Centriole"], answer: 1, explanation: "The Golgi apparatus processes and packages proteins received from the endoplasmic reticulum." },
+      { subject: "Biology", unit: "6- ENZYMES", difficulty: "Easy", question: "Enzymes speed up biochemical reactions by:", options: ["Increasing activation energy", "Lowering activation energy", "Being consumed in the reaction", "Raising body temperature"], answer: 1, explanation: "Enzymes act as biological catalysts that lower the activation energy barrier." },
+      { subject: "Biology", unit: "10- INHERITANCE", difficulty: "Difficult", question: "In humans, hemophilia is inherited as an:", options: ["Autosomal dominant trait", "X-linked recessive trait", "Y-linked trait", "Autosomal recessive trait"], answer: 1, explanation: "Hemophilia is caused by a recessive allele located on the X chromosome." },
+      { subject: "Biology", unit: "15- HOMEOSTASIS", difficulty: "Moderate", question: "The structural and functional unit of the human kidney is the:", options: ["Neuron", "Nephron", "Alveolus", "Hepatocyte"], answer: 1, explanation: "Each kidney contains roughly a million nephrons responsible for filtration, reabsorption, and secretion." },
+
+      // CHEMISTRY
+      { subject: "Chemistry", unit: "1- FUNDAMENTALS OF CHEMISTRY", difficulty: "Easy", question: "What is the value of Avogadro's number?", options: ["6.02 × 10²³", "6.02 × 10²²", "3.0 × 10⁸", "1.6 × 10⁻¹⁹"], answer: 0, explanation: "One mole of any substance contains 6.022 × 10²³ representative particles." },
+      { subject: "Chemistry", unit: "2- ATOMIC STRUCTURE", difficulty: "Moderate", question: "Which rule states that electrons fill degenerate orbitals singly before pairing up?", options: ["Aufbau Principle", "Pauli Exclusion Principle", "Hund's Rule", "Heisenberg Principle"], answer: 2, explanation: "Hund's rule maximizes total spin by placing one electron in each equal-energy orbital first." },
+      { subject: "Chemistry", unit: "3- GASES", difficulty: "Easy", question: "According to Boyle's Law, at constant temperature, the volume of a fixed mass of gas is:", options: ["Directly proportional to pressure", "Inversely proportional to pressure", "Independent of pressure", "Proportional to T²"], answer: 1, explanation: "Boyle's Law states PV = constant (V ∝ 1/P) at constant temperature." },
+      { subject: "Chemistry", unit: "4- LIQUIDS", difficulty: "Easy", question: "Water has its maximum density at which temperature?", options: ["0°C", "4°C", "25°C", "100°C"], answer: 1, explanation: "Due to hydrogen bonding, liquid water reaches maximum density at 4°C." },
+      { subject: "Chemistry", unit: "6- CHEMICAL EQUILIBRIUM", difficulty: "Moderate", question: "In the Haber process (N₂ + 3H₂ ⇌ 2NH₃, exothermic), which condition favors a higher yield of ammonia?", options: ["High pressure and low temperature", "Low pressure and high temperature", "Low pressure and low temperature", "Adding an inert gas at constant volume"], answer: 0, explanation: "By Le Chatelier's Principle, high pressure favors fewer gas moles (2 vs 4) and low temperature favors the exothermic forward reaction." },
+      { subject: "Chemistry", unit: "10- CHEMICAL BONDING", difficulty: "Difficult", question: "According to VSEPR theory, the molecular geometry of NH₃ (ammonia) is:", options: ["Linear", "Trigonal planar", "Trigonal pyramidal", "Tetrahedral"], answer: 2, explanation: "NH₃ has 3 bonding pairs and 1 lone pair on nitrogen, giving a trigonal pyramidal shape (~107°)." },
+
+      // PHYSICS
+      { subject: "Physics", unit: "1- VECTORS AND EQUILIBRIUM", difficulty: "Easy", question: "The scalar (dot) product of two perpendicular vectors is:", options: ["1", "AB", "0", "-AB"], answer: 2, explanation: "A·B = AB cos 90° = 0." },
+      { subject: "Physics", unit: "2- FORCE AND MOTION", difficulty: "Easy", question: "At what launch angle does an ideal projectile achieve maximum horizontal range?", options: ["30°", "45°", "60°", "90°"], answer: 1, explanation: "Range R = (v² sin 2θ)/g is maximum when sin 2θ = 1, i.e., θ = 45°." },
+      { subject: "Physics", unit: "3- WORK AND ENERGY", difficulty: "Moderate", question: "Power can be expressed as the scalar product of:", options: ["Force and displacement", "Force and velocity", "Mass and acceleration", "Momentum and time"], answer: 1, explanation: "Instantaneous power P = F · v." },
+      { subject: "Physics", unit: "6- WAVES", difficulty: "Easy", question: "Which type of wave does NOT require a material medium for its propagation?", options: ["Sound wave", "Water wave", "Electromagnetic wave", "Seismic S-wave"], answer: 2, explanation: "Electromagnetic waves (like light) can travel through a vacuum." },
+      { subject: "Physics", unit: "9- CURRENT ELECTRICITY", difficulty: "Moderate", question: "According to Ohm's Law, the current flowing through a conductor is directly proportional to:", options: ["Resistance", "Potential difference", "Temperature", "Length"], answer: 1, explanation: "At constant temperature, V = IR, so I ∝ V." },
+      { subject: "Physics", unit: "16- NUCLEAR PHYSICS", difficulty: "Difficult", question: "The decay constant λ is related to half-life (T₁/₂) by which formula?", options: ["λ = 0.693 × T₁/₂", "λ = 0.693 / T₁/₂", "λ = T₁/₂ / 0.693", "λ = 1 / T₁/₂²"], answer: 1, explanation: "The relationship between decay constant and half-life is λ = ln(2)/T₁/₂ = 0.693/T₁/₂." },
+
+      // ENGLISH
+      { subject: "English", unit: "2- FORMAL AND LEXICAL ASPECT", difficulty: "Easy", question: "Choose the correct sentence regarding subject-verb agreement:", options: ["Neither the doctor nor the nurses was present.", "Neither the doctor nor the nurses were present.", "Neither the doctors nor the nurse were present.", "Neither the doctor nor the nurse were present."], answer: 1, explanation: "With 'neither...nor', the verb agrees with the subject closer to it ('nurses' → 'were')." },
+      { subject: "English", unit: "2- FORMAL AND LEXICAL ASPECT", difficulty: "Moderate", question: "Identify the synonym of the word 'BENEVOLENT':", options: ["Cruel", "Kind-hearted", "Selfish", "Indifferent"], answer: 1, explanation: "'Benevolent' means well-meaning and kindly." },
+      { subject: "English", unit: "3- WRITING SKILLS", difficulty: "Moderate", question: "She is fond ___ reading classic novels in her free time.", options: ["in", "of", "at", "with"], answer: 1, explanation: "The adjective 'fond' is followed by the preposition 'of'." },
+
+      // LOGICAL REASONING
+      { subject: "Logical Reasoning", unit: "5.2- LETTER AND SYMBOL SERIES", difficulty: "Easy", question: "Find the next number in the series: 2, 6, 12, 20, 30, ___", options: ["38", "40", "42", "44"], answer: 2, explanation: "The differences increase by 2 each time: +4, +6, +8, +10, so next is 30 + 12 = 42." },
+      { subject: "Logical Reasoning", unit: "5.3- DEDUCTIONS", difficulty: "Moderate", question: "All doctors are graduates. Some graduates are researchers. Which conclusion definitely follows?", options: ["All researchers are doctors.", "Some doctors are researchers.", "All doctors are researchers.", "None of these necessarily follows."], answer: 3, explanation: "There is no definite overlap guaranteed between doctors and researchers based on the two premises." },
+      { subject: "Logical Reasoning", unit: "5.6- CAUSE AND EFFECT", difficulty: "Moderate", question: "Heavy rainfall flooded the city roads. Many offices were closed the next day. Here, the rainfall is the:", options: ["Effect", "Cause", "Assumption", "Contradiction"], answer: 1, explanation: "The heavy rainfall directly triggered the flooding and subsequent office closures." }
+    ];
+
+    let customMcqs = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) customMcqs = JSON.parse(saved);
+    } catch (e) { customMcqs = []; }
+
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let lastSubject = "All";
+    let lastDifficulty = "All";
+
+    function getAllMcqs() {
+      return [...BASE_MCQS, ...customMcqs];
+    }
+
+    function renderDashboard() {
+      const all = getAllMcqs();
+      document.getElementById("adminTotalCount").textContent = all.length;
+      const grid = document.getElementById("subjectGrid");
+      grid.innerHTML = "";
+      SUBJECTS.forEach(sub => {
+        const count = all.filter(q => q.subject === sub.id).length;
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between";
+        card.onclick = () => startQuiz(sub.id);
+        card.innerHTML = `
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Subject</label>
-            <select id="addSubject" onchange="populateAddUnits()" class="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-teal-500"></select>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-3xl">${sub.icon}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">${count} MCQs</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">${sub.id}</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">${sub.desc}</p>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Difficulty</label>
-            <select id="addDifficulty" class="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="Easy">Easy</option>
-              <option value="Moderate">Moderate</option>
-              <option value="Difficult">Difficult</option>
-            </select>
-          </
+          <button class="w-full py-2 rounded-xl bg-teal-50 text-teal-800 hover:bg-teal-100 text-xs font-bold transition">Start ${sub.id} Quiz →</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function showDashboard() {
+      document.getElementById("dashboardView").classList.remove("hidden");
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultView").classList.add("hidden");
+      renderDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz(subject) {
+      lastSubject = subject;
+      lastDifficulty = document.getElementById("dashDifficulty").value;
+      let pool = getAllMcqs();
+      if (subject !== "All") pool = pool.filter(q => q.subject === subject);
+      if (lastDifficulty !== "All") pool = pool.filter(q => q.difficulty === lastDifficulty);
+      if (pool.length === 0) {
+        alert("No MCQs found for this filter. Please choose 'All Difficulty Levels'.");
+        return;
+      }
+      currentQuiz = pool;
+      currentIndex = 0;
+      userAnswers = {};
+      document.getElementById("dashboardView").classList.add("hidden");
+      document.getElementById("resultView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      renderQuestion();
+      renderPalette();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function retakeQuiz() {
+      startQuiz(lastSubject);
+    }
+
+    function renderQuestion() {
+      const q = currentQuiz[currentIndex];
+      document.getElementById("quizSubjectLabel").textContent = q.subject;
+      document.getElementById("quizDiffLabel").textContent = q.difficulty;
+      document.getElementById("qCounter").textContent = `${currentIndex + 1} / ${currentQuiz.length}`;
+      document.getElementById("qUnitText").textContent = q.unit || "";
+      document.getElementById("qText").textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const optContainer = document.getElementById("optionsContainer");
+      optContainer.innerHTML = "";
+      const answered = userAnswers.hasOwnProperty(currentIndex);
+      const selected = userAnswers[currentIndex];
+      const letters = ["A", "B", "C", "D"];
+
+      (q.options || []).forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 text-sm md:text-base flex items-center gap-3";
+        if (answered) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add("correct-opt");
+          else if (idx === selected && selected !== q.answer) btn.classList.add("wrong-opt");
+          else btn.classList.add("opacity-60");
+        }
+        btn.onclick = () => selectOption(idx);
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">${letters[idx] || idx+1}</span><span>${optText}</span>`;
+        optContainer.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (answered) {
+        expBox.classList.remove("hidden");
+        const isCorrect = selected === q.answer;
+        expBox.className = `rounded-xl p-4 border text-sm mb-5 ${isCorrect ? "bg-emerald-50 border-emerald-200" : "bg-red-50 border-red-200"}`;
+        document.getElementById("feedbackHeading").className = `font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-red-800"}`;
+        document.getElementById("feedbackHeading").textContent = isCorrect ? "✓ Correct Answer!" : `✕ Wrong Answer! Correct option is ${letters[q.answer]}.`;
+        document.getElementById("explanationText").textContent = q.explanation || "";
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").textContent = currentIndex === currentQuiz.length - 1 ? "Finish Test" : "Next →";
+      renderPalette();
+    }
+
+    function selectOption(idx) {
+      userAnswers[currentIndex] = idx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuiz.length - 1) { currentIndex++; renderQuestion(); }
+      else submitQuiz();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = "";
+      currentQuiz.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        let cls = "h-9 rounded-lg text-xs font-bold border ";
+        if (userAnswers.hasOwnProperty(idx)) {
+          cls += userAnswers[idx] === q.answer
+            ? "bg-emerald-500 text-white border-emerald-600 "
+            : "bg-red-500 text-white border-red-600 ";
+        } else {
+          cls += "bg-slate-100 text-slate-700 border-slate-200 ";
+        }
+        if (idx === currentIndex) cls += "ring-2 ring-slate-900 ";
+        btn.className = cls;
+        btn.textContent = idx + 1;
+        btn.onclick = () => { currentIndex = idx; renderQuestion(); };
+        grid.appendChild(btn);
+      });
+    }
+
+    function submitQuiz() {
+      let correct = 0, wrong = 0;
+      currentQuiz.forEach((q, idx) => {
+        if (userAnswers.hasOwnProperty(idx)) {
+          if (userAnswers[idx] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      const total = currentQuiz.length;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById("resTotal").textContent = total;
+      document.getElementById("resCorrect").textContent = correct;
+      document.getElementById("resWrong").textContent = wrong;
+      document.getElementById("resPercent").textContent = pct + "%";
+
+      const statusEl = document.getElementById("passStatus");
+      if (pct >= 55) {
+        statusEl.className = "text-sm font-bold text-emerald-700 mb-6";
+        statusEl.textContent = "Eligible for Medical & Dental (≥ 55% Passed)";
+        document.getElementById("resultIcon").textContent = "🎉";
+      } else if (pct >= 50) {
+        statusEl.className = "text-sm font-bold text-blue-700 mb-6";
+        statusEl.textContent = "Eligible for Dental College (≥ 50% Passed)";
+        document.getElementById("resultIcon").textContent = "👍";
+      } else {
+        statusEl.className = "text-sm font-bold text-red-700 mb-6";
+        statusEl.textContent = "Below Passing Criteria (< 50%) — Keep Practicing!";
+        document.getElementById("resultIcon").textContent = "📚";
+      }
+
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // SECRET ADMIN ACCESS
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.remove("hidden");
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminError").classList.add("hidden");
+      document.getElementById("adminPassInput").focus();
+    }
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+    function verifyAdmin() {
+      if (document.getElementById("adminPassInput").value === ADMIN_PASSWORD) {
+        closeAdminModal();
+        document.getElementById("adminPanel").classList.remove("hidden");
+        document.getElementById("adminBadge").classList.remove("hidden");
+        document.getElementById("adminLogoutBtn").classList.remove("hidden");
+        document.getElementById("adminTotalCount").textContent = getAllMcqs().length;
+      } else {
+        document.getElementById("adminError").classList.remove("hidden");
+      }
+    }
+    function logoutAdmin() {
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("adminBadge").classList.add("hidden");
+      document.getElementById("adminLogoutBtn").classList.add("hidden");
+    }
+    function importJsonBatch() {
+      const status = document.getElementById("importStatus");
+      try {
+        const parsed = JSON.parse(document.getElementById("jsonImportInput").value);
+        if (!Array.isArray(parsed)) throw new Error("JSON must be an array [ ... ]");
+        customMcqs = [...customMcqs, ...parsed];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customMcqs));
+        document.getElementById("jsonImportInput").value = "";
+        status.className = "text-xs font-semibold text-emerald-700";
+        status.textContent = `✓ Imported ${parsed.length} MCQs successfully!`;
+        renderDashboard();
+      } catch (err) {
+        status.className = "text-xs font-semibold text-red-600";
+        status.textContent = "✕ Error: " + err.message;
+      }
+    }
+    function clearCustomBank() {
+      if (confirm("Delete all custom imported MCQs?")) {
+        customMcqs = [];
+        localStorage.removeItem(STORAGE_KEY);
+        renderDashboard();
+      }
+    }
+    function downloadFullBank() {
+      const blob = new Blob([JSON.stringify(getAllMcqs(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "mdcat_2025_full_bank.json";
+      a.click();
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        openAdminModal();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderDashboard();
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1") openAdminModal();
+    });
+  </script>
+</body>
+</html>
